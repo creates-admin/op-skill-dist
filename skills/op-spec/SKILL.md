@@ -122,7 +122,7 @@ align が済んだ feature/issue について、正本と issue の 2 箇所に�
 `_schema.md` の 6 節 / 決定行書式に従い、align 済みの fact のみ write する。
 
 - 書き込む決まりを `_schema.md`「段と置き場所」で振り分ける。業務の決まりの書き先 (業務領域・機能の正本) が無ければ、層の正本には書かず 2-4 の lazy 構築で先に作ってから書く
-- 機能の正本の有無は `op spec-patrol coverage --json` の `details.feature_map.features` (その機能の行の `specs` / `kinds`) で判定する
+- 機能の正本の有無は `op spec-patrol coverage --json | jq '.details.feature_map'` の `features` (その機能の行の `specs` / `kinds`) で判定する。全文は受け取らない
 - `details.feature_map.found` が false (機能地図が無い) なら機能の正本の有無を判定せず、書き先の正本を人に聞き、完了報告で `/op-skill:op-adopt` による地図の承認を案内する
 - kind 未指定の正本に書くときは、先に kind を人に聞いて frontmatter に足す
 - write の前に、`proposed_spec_update[]` の要素ごとに書き先 (`target_kind` / `target_feature`) と `placement` を人に見せて確認する。`needs_human_decision` で返った決まり (constitution に効くもの) は書かずに扱いを人に聞く

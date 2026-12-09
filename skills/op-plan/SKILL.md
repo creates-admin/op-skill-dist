@@ -132,7 +132,7 @@ risk が high なら 2 を推奨する。結果はメモに追加し、フェー
   `_shared/project-profile.md`「UI 影響判定 path パターン」で判定する
 - depends_on (先に完了が必要な issue の index)
 
-計画に新しい業務機能 (`op spec-patrol coverage --json` の `details.feature_map.features` に無い機能) があれば、
+計画に新しい業務機能 (`op spec-patrol coverage --json | jq '.details.feature_map'` の `features` に無い機能) があれば、
 その機能の正本を作る Issue (正本作成 issue) を分解に加える。この Issue は op-spec で進め、op-thread には回さない。
 
 - タイトル: `[spec-expert] 正本: <機能名>`。marker は `op-fingerprint` (domain `feature`) だけ、ラベルは `auto-report` だけ
