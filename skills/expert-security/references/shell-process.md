@@ -33,4 +33,4 @@
 | stdout / stderr や生成 JSX を error・log へそのまま転送 | High | sanitize |
 | shell plugin の scope に `**` | High | 具体 path / args pattern |
 | JSX 一時ファイルが predictable 名 / 0644 | High | tempfile / 0600 |
-| env を無制限に継承 / JSX が error 経路で残る | Medium (報告しない) | allow-list / drop guard |
+| env を無制限に継承 / JSX が error 経路で残る | Medium | allow-list / drop guard |

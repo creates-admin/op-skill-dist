@@ -14,7 +14,7 @@ debug-expert 固有の risk-weighted sampling 順:
 6. capability / permission / config 周辺
 7. Flutter lifecycle / dispose 周辺
 
-静的証拠で Critical / High と断定できないものは返さない。
+静的証拠で断定できないものは返さない。断定できたものは Medium 以下も severity を付けて返す。
 
 ## §2 Severity Policy (報告閾値)
 

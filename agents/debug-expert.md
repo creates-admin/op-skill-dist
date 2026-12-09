@@ -17,7 +17,7 @@ skills:
 
 | mode | 要点 |
 |------|------|
-| scan / patrol | read-only audit。静的証拠で断定できる Critical / High だけを scan-finding で返す |
+| scan / patrol | read-only audit。静的証拠で断定できる finding を severity 付きで scan-finding で返す |
 | apply | worktree 内で最小修正 + commit |
 | refute | 自 domain finding の反証 |
 | Direct | scan-first (原因特定まで)。apply は明示許可後 |

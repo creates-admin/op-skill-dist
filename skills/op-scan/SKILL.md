@@ -104,6 +104,7 @@ const auditOut = await Workflow({
 });
 // auditOut.result.findings — 全 expert の scan-finding (detected_by / finding_ref 付き)
 // auditOut.result.verdicts — High/Critical に対する refute verdict (フェーズ1.5)
+// auditOut.result.failed_audits / .refute_missing — 結果を返さなかった expert / refute (フェーズ1.5)
 ```
 
 - `experts[].name` は prefix なしの素の agent 名 (`debug-expert`)。`op-skill:` prefix は workflow が付ける。
@@ -121,6 +122,8 @@ const auditOut = await Workflow({
 ## フェーズ1.5: refute 適用
 
 `auditOut.result.verdicts` を `finding_ref` で finding に突合して適用する。適用順・verdict の扱い・表示ルールは `_shared/refute-contract.md` §7。
+
+`failed_audits` の expert は完了報告に「未監査」と書き、その観点を 0 件として扱わない。`refute_missing` の finding は refute 未実施として、`--auto` では起票せず `manual_review_bucket` に回し、対話では「要確認」として見せる。
 
 ### trust model
 

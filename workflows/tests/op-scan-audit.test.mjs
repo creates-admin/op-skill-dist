@@ -15,7 +15,18 @@ import assert from "node:assert/strict";
 import { loadPureFns, loadNormalizeArgs } from "./_extract.mjs";
 
 const fns = loadPureFns("op-scan-audit.js", {
-  functions: ["flatWithProvenance"],
+  functions: ["flatWithProvenance", "missingResults", "hasFindings"],
+});
+
+// ---- missingResults: 結果を返さなかった spawn を 0 件と区別して返す ----
+test("missingResults は null と findings の無い結果のラベルだけを返す", () => {
+  const results = [{ findings: [] }, null, { note: "x" }, { findings: [{ summary: "a" }] }];
+  const labels = ["debug-expert", "refactor-expert", "optimize-expert", "security-expert"];
+  assert.deepEqual(fns.missingResults(results, labels, fns.hasFindings), ["refactor-expert", "optimize-expert"]);
+});
+
+test("missingResults は既定で falsy な結果 (refute の失敗) だけを返す", () => {
+  assert.deepEqual(fns.missingResults([{ verdict: "confirmed" }, null], ["debug-expert#0", "debug-expert#1"]), ["debug-expert#1"]);
 });
 
 // RVW-004 準拠: loadNormalizeArgs はトップレベルで一度だけ呼ぶ (副作用なし・純評価なので毎回構築する必要がない)

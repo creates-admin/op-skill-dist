@@ -58,7 +58,7 @@ scan / patrol の報告ルールと実行レベルの正本。`agents/*.md` / `s
 
 ### 報告してよいもの
 
-- Critical / High のみ報告する。Medium 以下は検出しても報告しない。
+- 見つけたものは Medium / Low も含めて、severity と severity_reason を付けてすべて報告する。起票するのは Critical / High だけで、その絞り込みは controller の severity gate が行う (報告の段階で落とさない)。
 - finding は静的証拠 (コード引用・呼び出し経路) で裏付ける。
 - 「〜の可能性がある」「〜かもしれない」は禁止。例外は「「可能性がある」を許可する条件」節を全て満たす場合のみ。
 - 検出 0 件は `{"findings": []}` で返す (自然文で「問題なし」と書かない)。envelope 形状は `_shared/expert-report-schemas.md`「scan 出力 envelope 契約」節。

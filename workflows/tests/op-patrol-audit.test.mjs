@@ -14,7 +14,24 @@ import assert from "node:assert/strict";
 import { loadPureFns, loadNormalizeArgs } from "./_extract.mjs";
 
 const fns = loadPureFns("op-patrol-audit.js", {
-  functions: ["regroupByRegion", "attachVerdicts"],
+  functions: ["regroupByRegion", "attachVerdicts", "missingResults", "hasFindings"],
+});
+
+// ---- missingResults: 結果を返さなかった spawn を 0 件と区別して返す ----
+test("missingResults は null と findings の無い結果の {region_id, area, expert} だけを返す", () => {
+  const results = [{ findings: [] }, null, { findings: [{ summary: "a" }] }];
+  const labels = [
+    { region_id: "r1", area: "src/a", expert: "debug-expert" },
+    { region_id: "r1", area: "src/a", expert: "security-expert" },
+    { region_id: "r2", area: "src/b", expert: "debug-expert" },
+  ];
+  assert.deepEqual(fns.missingResults(results, labels, fns.hasFindings), [
+    { region_id: "r1", area: "src/a", expert: "security-expert" },
+  ]);
+});
+
+test("missingResults は既定で falsy な結果 (refute の失敗) だけを返す", () => {
+  assert.deepEqual(fns.missingResults([null, { verdict: "refuted" }], ["r1:debug-expert#0", "r1:debug-expert#1"]), ["r1:debug-expert#0"]);
 });
 
 // RVW-004 準拠: loadNormalizeArgs はトップレベルで一度だけ呼ぶ (副作用なし・純評価なので毎回構築する必要がない)

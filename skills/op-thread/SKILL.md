@@ -14,6 +14,7 @@ description: Issue 番号から、実装 → 検証 → /code-review → draft P
   例外はローカルの draft / ready の切り替え (`gh pr ready`) だけ。
 - rebase・force-push・ブランチの削除・テストを外して緑にすること・空のコミットで CI を起こすことはしない。
 - 再設計・範囲の拡大・直せないセキュリティの指摘は人に上げる。同じ原因への push は 3 回まで。
+- 回数の上限 (この skill と references に書いたもの) に当たって止まったら、PR 本文の「残存リスク / follow-up」に `上限で止まった: <上限の名前> (<回数>)` と書く。PR が無ければチェックリスト (無ければ端末) に書く。
 - CI のランナーの不調は直さず、人の作業として報告する。
 - Project の道具 (スレッドへの返事・チェックリスト・判断のカード・コーディネーターへの連絡・PR の購読) は、あるときだけ使う。無ければ端末への出力で同じことを伝える。
 
@@ -40,10 +41,11 @@ description: Issue 番号から、実装 → 検証 → /code-review → draft P
 ## Step 2. 実装
 
 - ブランチ: 実行環境が決めたブランチがあればそれ、無ければ `auto/issue-<N>`。base は default branch の最新 (積み重ねは下の段の head ブランチ)。
-- 実装は Issue の `op-run-expert` の expert に Agent で渡す (`subagent_type: op-skill:<expert>`)。
-  渡し方は `_shared/expert-spawn.md`「パターン2: apply 用」で、Issue 本文と読むべき正本のパスを添える。
-  Agent は自分の worktree のブランチにコミットするまで。終わったら PR のブランチに `git merge --no-edit <Agent のブランチ>` で取り込む。
-- 小さい Issue とコンフリクトの解消は自分で直してよい。
+- 実装は自分で行う。Issue の `op-run-expert` の expert の方法論は Skill `op-skill:expert-<名前>` で読み込んで従う (`<名前>` は expert 名から `-expert` を外したもの。`designer-expert` だけは `expert-design`)。skill の手順にある自己検証の code-review は行わない (Step 4 で回す)。
+- Agent に渡すのは、同じ波で互いに重ならない大きな作業を並べるとき (`references/parallel.md`) だけ。数回の読み書きで済む作業と確かめ直しは渡さない (Step 4 の代わりのレビューは別)。
+  渡し方は `_shared/expert-spawn.md`「パターン2: apply 用」で、Issue 本文・読むべき正本のパス・「自己検証の code-review は省く (セッションが Step 4 で `/code-review` を回す)」を添える。
+  Agent は自分の worktree のブランチにコミットするまで。終わったら PR のブランチに `git merge --no-edit <Agent のブランチ>` で取り込み、報告の中身をやり直さずに使う。
+- コンフリクトの解消は自分で直す。
 - 触ってよいファイルの外に出る必要があれば、作業を止めて人に上げる。
 - 区切りごとにコミットして `git push -u origin <branch>` する。区切りは「1 件の実装とそのテストが通った」「積み重ねの 1 段ができた」「Agent のブランチを取り込んだ」「長い検証 (repo の `CLAUDE.md`「検証」の全体) を流す前」。
   コミットは Step 5 の 1 と同じ形で、`Fixes #<N>` は最初のコミットにだけ付ける (`references/watch-pass.md`「書くもの」)。PR は作らない (Step 5)。PR を出した後の push は `references/watch-pass.md`「6. push」に従う。

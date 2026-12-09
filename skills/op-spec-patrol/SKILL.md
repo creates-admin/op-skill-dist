@@ -120,6 +120,8 @@ args 規約と `.result` の unwrap は `_shared/workflow-calling.md`。
 
 ### Phase 6: Spec Patrol Ledger 更新
 
+`.result.failed_audits` の feature は `--updated-feature` に渡さず (次回も巡回候補に残す)、報告に「未監査」と書く。`"health"` が入っていたら `--health-file` を渡さない。`.result.refute_missing` の drift は refute 未実施として Ledger に記録しない。
+
 ```bash
 jq --argjson mix "$CONTENT_MIX_JSON" '. + {content_mix: $mix}' "$HEALTH_JSON" > "$HEALTH_FILE"   # CONTENT_MIX_JSON = .result.health.content_mix
 op spec-patrol ledger push --issue "$LEDGER_ISSUE" --checkpoint-id <id> --previous-state "$PREV_STATE_JSON" \

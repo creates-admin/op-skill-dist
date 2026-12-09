@@ -49,7 +49,9 @@ controller 経由の apply-expert は commit を先に打ってから自己検�
 2. Static 検証 pass 確認
 3. unit test pass 確認
 4. commit
-5. Skill(code-review) 自己検証 (effort は controller 由来の code_review_effort)
+5. Skill(code-review) 自己検証 (effort は controller 由来の code_review_effort)。spawn prompt が「自己検証の code-review は省く」と言うとき
+   (controller が同じ差分に別 context の `/code-review` を回す。op-thread) は 5・6 を行わず、`code_review_invoked: false`、
+   `code_review_skip_reason: "controller runs /code-review"` と書く
 6. important が出た場合のみ: 自己修正 → 追加 commit → 自己検証を 1 回だけ再実行
    (2 回目も important が残り、その中に severity-rubric.md の Critical / High に当たるものがあれば self_check_blocked: true で返す。
    無ければ残りを code_review_result に書いて formal review に委ねる)
@@ -61,7 +63,7 @@ controller 経由の apply-expert は commit を先に打ってから自己検�
 
 ```
 - [ ] Static 検証 (project-profile.md のスタック別コマンド) を全て pass
-- [ ] code-review invoke 完了、code_review_result 取得済 (skip 時は code_review_skip_reason 確定済)
+- [ ] code-review invoke 完了、code_review_result 取得済 (skip 時・§2-A で省いた時は code_review_skip_reason 確定済)
 - [ ] 実装・code-review・自己修正の変更をすべて commit 済 (自己修正は追加 commit)。code-review 完了 ≠ 実装完了
 - [ ] git status --porcelain が空 (untracked な新規ファイルも含む。未 commit 分は push されず失われ、
       controller の `op apply verify-commit` が UNCOMMITTED_CHANGES で block する)

@@ -20,4 +20,4 @@
 | XML の entity 展開が有効 | High | 無効化 |
 | archive 内 symlink を作成 | High | reject |
 | parse 失敗で panic | High | Result |
-| nested archive の深さ制御なし | Medium (報告しない) | depth 上限 |
+| nested archive の深さ制御なし | Medium | depth 上限 |

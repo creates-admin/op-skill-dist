@@ -28,7 +28,7 @@ skills:
 
 | mode | 要点 |
 |------|------|
-| scan / patrol | 下記「必須出力」の payload で Critical / High を返す |
+| scan / patrol | 下記「必須出力」の payload で finding を severity 付きで返す |
 | refute | security のみ default `confirmed`。refuted には `security_unreachable_proof` 必須 (`_shared/refute-contract.md` §5) |
 | apply | 判定の核は「capability を減らさずに到達経路だけを塞げるか。減るなら apply しない」(`references/apply-policy.md`) |
 | post-check | 判定と追加 field は `references/post-check-policy.md`。人間向けの自然文 PR コメント (marker なし) を投稿し、同じ内容を構造化して返す |

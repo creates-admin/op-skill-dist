@@ -9,7 +9,7 @@
           },
           {
             "type": "command",
-            "command": "if [ -n \"$HOME\" ] && [ -d \"${CLAUDE_PLUGIN_ROOT}/skills/_shared\" ]; then rm -rf \"$HOME/.claude/skills/_shared\" 2>/dev/null; mkdir -p \"$HOME/.claude/skills/_shared\" 2>/dev/null; cp -rf \"${CLAUDE_PLUGIN_ROOT}/skills/_shared/.\" \"$HOME/.claude/skills/_shared/\" 2>/dev/null; fi; exit 0"
+            "command": "if [ -n \"$HOME\" ] && [ -d \"${CLAUDE_PLUGIN_ROOT}/skills/_shared\" ]; then d=\"$HOME/.claude/skills\"; n=\"$d/._shared.new.$$\"; o=\"$d/._shared.old.$$\"; mkdir -p \"$n\" 2>/dev/null && cp -rf \"${CLAUDE_PLUGIN_ROOT}/skills/_shared/.\" \"$n/\" 2>/dev/null && { { [ ! -e \"$d/_shared\" ] && [ ! -L \"$d/_shared\" ]; } || mv \"$d/_shared\" \"$o\" 2>/dev/null; } && [ ! -e \"$d/_shared\" ] && [ ! -L \"$d/_shared\" ] && mv \"$n\" \"$d/_shared\" 2>/dev/null; rm -rf \"$n\" \"$o\" \"$d/_shared/._shared.new.$$\" 2>/dev/null; fi; exit 0"
           }
         ]
       }

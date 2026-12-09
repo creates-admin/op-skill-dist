@@ -40,7 +40,7 @@ check-then-act を避け (`create_new` / handle で操作)、temp は `tempfile`
 | temp file が 0644 / predictable 名 | High | tempfile / 0600 |
 | log に `path.display()` の絶対 path | High | sanitize |
 | 重要 file を atomic write なしで直接上書き | High | rename ベースの atomic write |
-| canonicalize 失敗 error に絶対 path | Medium (報告しない) | sanitize |
+| canonicalize 失敗 error に絶対 path | Medium | sanitize |
 
 ## 4. post-check で見る点 (path 系 mitigation)
 

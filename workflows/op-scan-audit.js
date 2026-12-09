@@ -98,9 +98,8 @@ const refuteTargets =
     ? []
     : findings.filter((f) => ["high", "critical"].includes(f.severity));
 
-const verdicts = (
-  await parallel(refuteTargets.map((f) => () => runRefute(f)))
-).filter(Boolean);
+const refuteResults = await parallel(refuteTargets.map((f) => () => runRefute(f)));
+const verdicts = refuteResults.filter(Boolean);
 
 return {
   mode: input.mode,
@@ -108,6 +107,9 @@ return {
   today: input.today,
   findings,
   verdicts,
+  // 結果を返さなかった spawn。finding 0 件 (監査済み) と区別する。
+  failed_audits: missingResults(auditResults, input.experts.map((e) => e.name), hasFindings),
+  refute_missing: missingResults(refuteResults, refuteTargets.map((f) => f.finding_ref)),
 };
 
 async function runRefute(finding) {
@@ -120,7 +122,17 @@ async function runRefute(finding) {
   });
 }
 
-// null result (expert 失敗) は空 batch 扱い。
+// 関数宣言にする: top-level の return より後ろの const は評価されない。
+function hasFindings(r) {
+  return Boolean(r && Array.isArray(r.findings));
+}
+
+// results[i] が ok でない spawn の labels[i] を返す (spawn 失敗・空応答)。
+function missingResults(results, labels, ok = Boolean) {
+  return labels.filter((_, i) => !ok(results[i]));
+}
+
+// null result (expert 失敗) は空 batch 扱い (失敗は missingResults で別に返す)。
 function flatWithProvenance(auditResults, experts) {
   const out = [];
   experts.forEach((e, ei) => {
@@ -173,7 +185,7 @@ function buildAuditPrompt(e, a) {
     lines.push(
       "",
       "【from-issue モード (元 Issue の正規化)】",
-      "元 Issue は起票時点で意味のある問題を含むとみなし、報告ルールの「Critical / High のみ」を次のとおり緩める:",
+      "元 Issue は起票時点で意味のある問題を含むとみなし、起票の基準 (Critical / High のみ) を次のとおり緩める:",
       "- severity は critical / high / medium / low を使ってよい (元 Issue が求めるなら medium も対象)",
       '- 機能追加要望は severity = "n/a" でよい。元 Issue が求める refactor 提案も報告してよい',
       "引き続き報告しない: 根拠のない推測 / 元 Issue と無関係な領域 (scope 外) / CLAUDE.md 規約に従うコードへの規約違反指摘。",

@@ -194,9 +194,8 @@ features.forEach((ft) => {
   refuteTargets.push({ finding: item, prompt: buildHealthRefutePrompt(item) })
 );
 
-const verdicts = (
-  await parallel(refuteTargets.map((t) => () => runRefute(t.finding, t.prompt)))
-).filter(Boolean);
+const refuteResults = await parallel(refuteTargets.map((t) => () => runRefute(t.finding, t.prompt)));
+const verdicts = refuteResults.filter(Boolean);
 const isHealthRef = (v) => typeof v.finding_ref === "string" && v.finding_ref.startsWith("health:");
 
 return {
@@ -204,6 +203,12 @@ return {
   health: input.health
     ? buildHealth(input, auditResults, healthItems, verdicts.filter(isHealthRef))
     : null,
+  // 結果を返さなかった spawn。drift 0 件 (巡回済み) と区別する。
+  failed_audits: [
+    ...missingResults(auditResults, input.features.map((f) => f.feature), hasFindings),
+    ...(input.health && !healthResult ? ["health"] : []),
+  ],
+  refute_missing: missingResults(refuteResults, refuteTargets.map((t) => t.finding.finding_ref)),
 };
 
 async function runRefute(finding, prompt) {
@@ -216,7 +221,17 @@ async function runRefute(finding, prompt) {
   });
 }
 
-// finding_ref = `<feature>#<idx>`。null result (spawn 失敗) は空 batch 扱い。
+// 関数宣言にする: top-level の return より後ろの const は評価されない。
+function hasFindings(r) {
+  return Boolean(r && Array.isArray(r.findings));
+}
+
+// results[i] が ok でない spawn の labels[i] を返す (spawn 失敗・空応答)。
+function missingResults(results, labels, ok = Boolean) {
+  return labels.filter((_, i) => !ok(results[i]));
+}
+
+// finding_ref = `<feature>#<idx>`。null result (spawn 失敗) は空 batch 扱い (失敗は missingResults で別に返す)。
 function regroupByFeature(featureDefs, auditResults) {
   return featureDefs.map((def, di) => {
     const result = auditResults[di];

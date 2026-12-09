@@ -188,6 +188,7 @@ const auditOut = await Workflow({
   },
 });
 // auditOut.result.regions[] = { region_id, area, findings[], verdicts[], audit_report }
+// auditOut.result.failed_audits[] = { region_id, area, expert } / .refute_missing[] = finding_ref (結果を返さなかった spawn)
 ```
 
 - `expert_list[].name` は prefix なしの素の agent 名 (`security-expert`)。`op-skill:` prefix は workflow が付ける。
@@ -205,6 +206,7 @@ const auditOut = await Workflow({
 ## フェーズ4.5: refute 適用
 
 `auditOut.result.regions[].verdicts` を同じ region の findings に `finding_ref` で突合して適用する (`_shared/refute-contract.md` §7)。
+`failed_audits`・`refute_missing` の扱いは op-scan フェーズ1.5 と同じ。
 
 ### trust model
 
@@ -278,6 +280,8 @@ op patrol ledger pull --issue "$LEDGER_ISSUE" --json --out-file ledger.json   # 
 ```
 
 ### 7-2. state (body) 更新
+
+`failed_audits` に入った `area` は `--updated-area` に渡さず (次回も巡回候補に残す)、完了報告の警告に「未監査の expert」として載せる。
 
 ```bash
 op patrol ledger push --issue "$LEDGER_ISSUE" --run-id "$RUN_ID" --previous-state ledger.json \

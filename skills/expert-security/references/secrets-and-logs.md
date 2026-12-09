@@ -26,4 +26,4 @@ log は障害解析に必要なので消さない。出力内容の sanitize と
 | log file が 0644 | High | 0600 |
 | token を URL query に載せる | High | header / body |
 | panic message に user input | High | panic 経路を除去 |
-| Toast 文言に絶対 path | Medium (報告しない) | 業務向け文言 |
+| Toast 文言に絶対 path | Medium | 業務向け文言 |

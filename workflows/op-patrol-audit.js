@@ -107,11 +107,19 @@ regions.forEach((rg) => {
   });
 });
 
-const verdicts = (
-  await parallel(refuteTargets.map((f) => () => runRefute(f)))
-).filter(Boolean);
+const refuteResults = await parallel(refuteTargets.map((f) => () => runRefute(f)));
+const verdicts = refuteResults.filter(Boolean);
 
-return attachVerdicts(input, regions, verdicts);
+return {
+  ...attachVerdicts(input, regions, verdicts),
+  // 結果を返さなかった spawn。finding 0 件 (巡回済み) と区別する。
+  failed_audits: missingResults(
+    auditResults,
+    tasks.map((t) => ({ region_id: t.region.id, area: t.region.area, expert: t.expert.name })),
+    hasFindings
+  ),
+  refute_missing: missingResults(refuteResults, refuteTargets.map((f) => f.finding_ref)),
+};
 
 async function runRefute(finding) {
   return await agent(buildRefutePrompt(finding), {
@@ -123,7 +131,17 @@ async function runRefute(finding) {
   });
 }
 
-// finding_ref = `<region_id>:<expert>#<idx>`。null result (expert 失敗) は空 batch 扱い。
+// 関数宣言にする: top-level の return より後ろの const は評価されない。
+function hasFindings(r) {
+  return Boolean(r && Array.isArray(r.findings));
+}
+
+// results[i] が ok でない spawn の labels[i] を返す (spawn 失敗・空応答)。
+function missingResults(results, labels, ok = Boolean) {
+  return labels.filter((_, i) => !ok(results[i]));
+}
+
+// finding_ref = `<region_id>:<expert>#<idx>`。null result (expert 失敗) は空 batch 扱い (失敗は missingResults で別に返す)。
 function regroupByRegion(regionDefs, tasks, auditResults) {
   const byRegion = new Map();
   regionDefs.forEach((r) => byRegion.set(r.id, []));
@@ -245,7 +263,7 @@ function buildAuditPrompt(e, region, a) {
     "queue 詰まり・dead worker / IPC・Tauri command 境界の入力検証漏れ / 主要導線を完全に塞ぐ UX 障害 /",
     "構造的 false pass を生むテスト / design token・共通 component bypass の蔓延 (画面横断で観測可能) /",
     "同一用途 UI が複数実装に分裂しユーザーに同じ操作と認識されない (操作ミスの実害が観測可能)。",
-    "「報告しない判断」を恐れない。警備員は「異常なし」を報告できる。",
+    "上の「起票しない」「起票してよい」は controller の起票の基準。見つけたものは severity と根拠を付けてすべて報告し、絞り込みは controller に任せる。何も見つからなければ「異常なし」(findings: []) を報告する。",
     "",
     "finding のフィールド必須性: `~/.claude/skills/_shared/expert-report-schemas.md`「フィールドの必須性」表。recommended_runner / post_check_expert は全件に入れる。",
     "domain には自分の専門領域を入れる。",

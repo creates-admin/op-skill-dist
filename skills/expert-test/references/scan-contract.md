@@ -57,7 +57,7 @@ delete_candidate は 3 段階モデルに従う。
 | critical | CI 不能 / collect 不能 / 認証認可・課金・データ破壊・永続化の未テスト / 既知 flaky による CI 阻害 |
 | high | Critical 周辺の error path・boundary・permission gap / 実 HTTP 依存 / 危険な sleep / 意味検証なし snapshot の大量発生 |
 
-重複 / 長 setup / 命名不良 / fixture 整理 / スタイルは medium 以下で、scan では返さない。
+重複 / 長 setup / 命名不良 / fixture 整理 / スタイルは medium 以下として返す (起票はされない)。
 
 | confidence | 基準 |
 |------------|------|

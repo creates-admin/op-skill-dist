@@ -10,7 +10,7 @@
 
 ## 2. `skills/_shared/` の staging
 
-`${CLAUDE_PLUGIN_ROOT}/skills/_shared/` を `~/.claude/skills/_shared/` へ全消し + 再 copy する。
+`${CLAUDE_PLUGIN_ROOT}/skills/_shared/` を一時ディレクトリへ copy してから `~/.claude/skills/_shared/` と入れ替える。
 `_shared` は SKILL.md を持たず auto-load されないため、SKILL.md / spawn prompt 内の
 `~/.claude/skills/_shared/*.md` 参照はこの staging で解決する。
 

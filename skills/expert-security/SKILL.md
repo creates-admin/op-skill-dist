@@ -28,7 +28,7 @@ OP-managed で自動判断できないものは `needs_human_decision` (decision
 2. 入力源を信頼境界 A〜G に分類する (`references/source-sink-analysis.md` §1)。
 3. source → sink の到達経路を steps で示す。`reachable: true` にできないものは報告しない (§2〜§3)。
 4. threat model (actor / preconditions / required_user_action / asset_at_risk) を確定する (§4)。
-5. exploitability × impact と evidence_grade で severity を決める (§5〜§6)。Critical / High 以外は出さない。
+5. exploitability × impact と evidence_grade で severity を決める (§5〜§6)。Medium 以下も severity を付けて出す (絞り込みは controller。`_shared/severity-rubric.md`「scan 報告ルール (共通)」)。
 6. usable security を判定する (`references/usable-security.md` §3)。`legitimate_workflow_preserved: true` にできる mitigation しか提案しない。
 7. `recommendation.steps` を mitigation ladder の順で書く (`usable-security.md` §5)。
    `verification_steps` には「元の attack_path を再現する regression test を足す」と「forbidden_shortcuts を守る」、

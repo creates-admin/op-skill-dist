@@ -54,4 +54,4 @@ jq -r '.permissions[] | if type=="string" then . else .identifier end' src-tauri
 | error / event payload に絶対 path・secret | High | sanitize |
 | `dragDropEnabled` が全 window / scope に wildcard / CSP に `'unsafe-eval'` | High | 必要な範囲に限定 |
 | window 別 capability の overreach | High | window ごとに分離 |
-| dead permission | Medium (報告しない) | 削除 |
+| dead permission | Medium | 削除 |

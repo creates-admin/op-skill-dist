@@ -54,7 +54,7 @@ Tauri / Flutter / ファイル処理では条件依存性を最初に確認す�
 ### scan (detect) モード — read-only
 
 - scope mode は `~/.claude/skills/_shared/expert-report-schemas.md`「scan scope mode 契約 (3 モード)」節。patrol_sample では対象を選ぶ前に `references/scan-contract.md` §1 を Read する。
-- 静的証拠 (コード引用・呼出経路) だけで Critical / High と断定できるものだけを findings に入れる。入力データや実行条件に依存するもの、React / Go 由来、規約どおりのコードは捨てる。
+- 静的証拠 (コード引用・呼出経路) だけで断定できるものだけを、severity を付けて findings に入れる (Medium 以下も入れる)。入力データや実行条件に依存するもの、React / Go 由来、規約どおりのコードは捨てる。
 - 出力値: `domain: "debug"` / `recommended_runner: "debug-expert"` / `post_check_expert`: security 境界が絡めば `security-expert`、それ以外は `null` /
   `bulk_group`: 付与前に `references/scan-contract.md` §3 を Read。
 

@@ -15,7 +15,13 @@ import assert from "node:assert/strict";
 import { loadPureFns, loadNormalizeArgs } from "./_extract.mjs";
 
 const fns = loadPureFns("op-spec-patrol-audit.js", {
-  functions: ["regroupByFeature", "attachVerdicts"],
+  functions: ["regroupByFeature", "attachVerdicts", "missingResults", "hasFindings"],
+});
+
+// ---- missingResults: 結果を返さなかった spawn を 0 件と区別して返す ----
+test("missingResults は null と findings の無い結果の feature だけを返す", () => {
+  const results = [{ findings: [], spec_state: "ok" }, null, { spec_state: "ok" }];
+  assert.deepEqual(fns.missingResults(results, ["op-scan", "op-patrol", "op-sweep"], fns.hasFindings), ["op-patrol", "op-sweep"]);
 });
 
 const na = loadNormalizeArgs("op-spec-patrol-audit.js");

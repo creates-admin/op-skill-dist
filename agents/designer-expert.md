@@ -18,7 +18,7 @@ skills:
 | mode | 要点 |
 |------|------|
 | 既存 UI 要約 | read-only。design token (定義ファイル含む) / 主要 component (variant・状態表現) / layout パターンを構造化して返す。新しい見た目は提案しない (`_shared/design-mock.md`) |
-| scan / patrol | read-only audit。design system 整合・視覚秩序の破綻 (Critical / High) を scan-finding で返す |
+| scan / patrol | read-only audit。design system 整合・視覚秩序の破綻を severity 付きで scan-finding で返す |
 | refute | 自 domain finding の反証 |
 | apply | Issue 指示書とデザインモックに従い、既存 design system / component で最小差分実装 + commit |
 | Direct | visual / design system 方針を先に確認。apply は明示許可後 |
