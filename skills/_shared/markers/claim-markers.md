@@ -1,7 +1,7 @@
 # Claim Markers
 
-op-run が Issue を占有 (claim) していることを示す。`op claim acquire` が Issue body に marker を書き、
-`op:in-progress` label と同時に付与・削除する (label + marker の AND が claim)。手で書かない。
+Issue を占有していることを示す marker の形。今は書くコマンドが無く、既存の Issue に残っていても読み飛ばしてよい。 `op:in-progress` ラベルが残っていれば手で外す。
+同じ形の `ClaimRecord` を Windows 検証の lease (`op verify windows`) が使う。
 
 ## `<!-- op-claim: ... -->` block schema
 
@@ -15,16 +15,3 @@ op-run が Issue を占有 (claim) していることを示す。`op claim acqui
 ```
 
 `task_id` は worktree task-id (`worktree-ops.md`)、`ttl_seconds` の既定は `14400` (4h)。
-
-## CLI
-
-| 操作 | コマンド | 結果 |
-|---|---|---|
-| 取得 | `op claim acquire` (cluster 確定後・plan gate 前) | exit 0 = 自分が owner / 1 = 他 instance が owner (その Issue は skip) / 2 = API error |
-| 解放 | `op claim release` (PR open / 失敗 / abort 時) | label と marker を削除 |
-| 確認 | `op claim status` | 診断用 |
-| 掃除 | `op claim sweep` (定期実行) | TTL 超過の claim を解放 |
-
-## 除外条件
-
-次の Issue には claim しない: `op-state` / `do-not-close` 付き (Ledger 等の永続 Issue)、`op:in-progress` 付き (他 instance が占有中)、closed。

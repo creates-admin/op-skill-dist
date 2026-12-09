@@ -14,7 +14,7 @@ OP が GitHub Issue / PR に埋める hidden marker (`<!-- op-* -->`) と label 
 1. marker は下表の 11 種だけ書く。それ以外の `op-*` marker を新規に書かない。人間向けの情報は本文の自然文で書く。
 2. domain は `op-fingerprint` の第 1 segment。domain 専用 marker は無い (`op run expert-resolve` も fingerprint から推定する)。
 3. `op-run-expert` / `op-post-check-expert` は routing metadata (`runtime-contract.md` §9)。`review-expert` / `release-expert` は post-check expert にしない。
-4. review / post-check 結果の唯一の記録は `op-review-state` (`op review state push` / `op review publish-approval`)。
+4. review / post-check 結果の唯一の記録は `op-review-state` (`op review state push`)。
    レビュー結果コメントは自然文のみ。
 5. state 文書 (`op-claim` / `op-review-state` / `op-patrol-ledger-state` / `op-spec-patrol-*`) は op CLI だけが書く。手編集しない。
 6. 起票・投稿前に `op core marker-lint --body - --source-hint <kind> --strict` を通す (`expert-spawn.md`「Marker Publish Validate」)。
@@ -32,8 +32,8 @@ OP が GitHub Issue / PR に埋める hidden marker (`<!-- op-* -->`) と label 
 | `op-post-check-expert` | inline | Issue body | 起票 skill | apply 後 post-check 担当の routing hint (不要なら `null`) |
 | `op-depends-on` | inline | Issue body | op-architect / op-plan | 先に完了すべき Issue 群 (`#N` のカンマ区切り) |
 | `op-spec-ref` | inline | Issue body / code comment | op-spec | 正本の決定 (`<feature>#<decision>`) への binding pointer |
-| `op-claim` | block (YAML) | Issue body | `op claim acquire` | op-run の Issue 占有 (`claim-markers.md`) |
-| `op-review-state` | block (JSON) | PR body 末尾 | `op review state push` / `op review publish-approval` | review lifecycle の state 文書 (`review-markers.md`) |
+| `op-claim` | block (YAML) | Issue body | (書くコマンドは無い) | Issue の占有。形だけ残す (`claim-markers.md`) |
+| `op-review-state` | block (JSON) | PR body 末尾 | `op review state push` | review lifecycle の state 文書 (`review-markers.md`) |
 | `op-patrol-ledger-state` | block (JSON) | Patrol Ledger Issue body | `op patrol ledger push` / `init` | 巡回 state 文書 (`patrol-markers.md`) |
 | `op-spec-patrol-run` | block (JSON) | Spec Patrol Ledger コメント | `op spec-patrol ledger push` | 正本巡回 1 run の記録 |
 | `op-spec-patrol-checkpoint` | block (JSON) | Spec Patrol Ledger コメント | `op spec-patrol ledger push` | feature 別の最終巡回スナップショット |
@@ -106,7 +106,7 @@ routing label は完全形 `pro-<expert>-expert` を使う。
 
 | 分類 | label | 付与主体 | 意味 |
 |---|---|---|---|
-| PR review | `pro-reviewed` | op-run / op-codev (`op review publish-approval`) | current head に対する global review approve。人間がマージ判断する際の参考シグナル |
+| PR review | `pro-reviewed` | `op pr label-transition --target review --result approve` | current head に対する global review approve。人間がマージ判断する際の参考シグナル |
 | PR review | `pro-review-needs-fix` | op-run | review で修正必要 (Review Fix Loop 対象) |
 | PR review | `pro-review-fix-in-progress` | op-run (`op pr label-transition`) | Review Fix の apply 中 |
 | PR review | `pro-review-stale` | op-run (`op pr label-transition`) | review 後に head が進んだ (再 review 待ち) |
@@ -127,7 +127,7 @@ routing label は完全形 `pro-<expert>-expert` を使う。
 | state | `op-state` / `do-not-close` | op-patrol / op-spec-patrol / op-run | state を持つ永続 Issue (Ledger 等)。close しない・claim しない |
 | state | `op-patrol` | op-patrol | Patrol Ledger Issue の識別 |
 | state | `op-spec-patrol` | op-spec-patrol | Spec Patrol Ledger Issue の識別 |
-| state | `op:in-progress` | `op claim acquire` | op-run が Issue を占有中 (`op-claim` と同時に付与・削除) |
+| state | `op:in-progress` | (付けるコマンドは無い) | Issue を占有中 (`op-claim` と対) |
 | post-check | `pro-ux-ui-audit-needs-fix` / `pro-security-needs-fix` | op-run | post-check BLOCK (apply 担当が再修正) |
 | post-check | `pro-ux-ui-audit-skipped` / `pro-security-post-check-skipped` | op-run | post-check spawn 失敗で未実施 |
 | 人間判断 | `needs:human-decision` | 起票 skill / expert | 人間判断が必要。op-run は apply しない (manual_review_bucket) |

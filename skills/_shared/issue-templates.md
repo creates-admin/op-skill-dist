@@ -12,7 +12,7 @@ label / marker の名前・semantics は `markers/labels-and-markers.md`、spawn
 - `\n` リテラル禁止 (GitHub で改行されない)
 - 末尾に自動生成タグ: `🤖 <skill-name> による自動投稿`
 - 投稿済みのコメントを書き換えない。誤りは削除して、値が確定した状態で新規投稿する
-- 見出し `概要` / `触ってよいファイル` / `成功条件` は `op run issue-health` がパースする。見出し名を変えない
+- 見出し `概要` / `触ってよいファイル` / `成功条件` は op-thread が読む。見出し名を変えない
 
 PR・レビュー結果・post-check の本文テンプレは `pr-templates.md`。
 

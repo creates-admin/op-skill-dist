@@ -1,10 +1,7 @@
 # Issue クラスタリング + 二段階競合検出
 
-op-run は Issue 群を共通機能でクラスタリングし並列実行計画を立てる。決定論部分の正本は CLI:
+Issue 群をクラスタに分けて並列に進めるときの判断。expert の解決は CLI:
 
-- `op run cluster plan --findings-json -` — グルーピング (domain 単位、上限 5 Issue)、optimize / refactor の 1 Issue = 1 cluster、
-  confidence、Stage 1 の files 重複、`global_conflict_files`
-- `op run cluster recheck --results-json <file>` — Stage 2 の再検出 (`needs_serialization` / `competing_file_groups`)
 - `op run expert-resolve` — marker → `pro-*-expert` ラベル (優先順位・二重ラベル解決を含む) → fingerprint domain の順で apply / post-check expert を解決
 
 本ファイルは CLI が決めない判断だけを書く。
@@ -72,9 +69,9 @@ apply / post-check expert は `op run expert-resolve` の結果を使う。
 ## global_conflict_files (グローバル衝突リスク)
 
 依存マニフェスト / lockfile / アプリ基盤 / DB・生成コード / CI・`.claude/` 設定など、Issue 本文に無くても変更されやすいファイル群。
-判定の正本は `op run cluster plan` の出力 `global_conflict_files`。
+controller が判定する。
 
-- CLI が判定しない再利用 component (`frontend/src/components/**` 等) は controller が判断する (pages 専用なら除外、判定が割れたら触る可能性ありとして扱う)。
+- 再利用 component (`frontend/src/components/**` 等) は controller が判断する (pages 専用なら除外、判定が割れたら触る可能性ありとして扱う)。
 - `global_conflict_files` を持つクラスタ同士は直列化する。
 
 ---
@@ -83,7 +80,7 @@ apply / post-check expert は `op run expert-resolve` の結果を使う。
 
 ### Stage 1: Plan-time conflict check
 
-CLI は `files_declared` の重複だけを検出する。controller は次も確認し、該当するクラスタペアを直列化する:
+controller は `files_declared` の重複と次を確認し、該当するクラスタペアを直列化する:
 
 - 同一 symbol / function / component の編集
 - Tauri command と invoke を別クラスタで触る
@@ -95,7 +92,7 @@ CLI は `files_declared` の重複だけを検出する。controller は次も�
 ### Stage 2: Post-investigation conflict check (探知フェーズ後)
 
 各 expert は修正フェーズの前に探知フェーズを行い、investigation report (`files_likely_to_modify` / `needs_serialization` を含む) を返す。
-controller は `files_likely_to_modify` で `op run cluster recheck` を実行し、Stage 1 と同じ検証をやり直す。
+controller は `files_likely_to_modify` で Stage 1 と同じ検証をやり直す。
 
 | Stage 2 結果 | 対処 |
 |-------------|------|

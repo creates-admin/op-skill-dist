@@ -54,13 +54,7 @@ op apply verify-commit --worktree "${WT_PATH}" --base-ref "${BASE_REF}" \
 
 ## 3. 隔離手順 (retry 失敗時)
 
-`worktree-ops.md`「cleanup コマンド」節の「失敗時の隔離」snippet を実行した後、claim を best-effort で解放する。
-
-```bash
-op claim release --repo "${REPO}" --issue "${ISSUE_NUMBER}" --task-id "${TASK_ID}" 2>/dev/null || true
-```
-
-cluster が複数 Issue を claim している場合は Issue ごとに実行する。失敗は `op claim sweep` が回収する。
+`worktree-ops.md`「cleanup コマンド」節の「失敗時の隔離」snippet を実行する。
 
 ## 4. SendMessage retry (commit 0 件 / 捏造 / 範囲外)
 

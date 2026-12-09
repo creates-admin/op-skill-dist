@@ -65,8 +65,6 @@ block が無い PR への初回 push は空 state から作る。手編集しな
   (同一 round 重複時の tie-break は CLI が行う。呼び出し側で再実装しない)。
 - `op review state push --pr N --apply-json <file|-> --write-id <id> [--session S]` — 1 push = 1 payload。
   `kind` は `attempt` / `post_check` (`expert` キー + entry) / `controller` / `specialist_review`。
-- `op review publish-approval --pr N --session S --reviewer review-expert --verdict approve [--review-round R]` —
-  approve attempt の push と `pro-reviewed` 付与を 1 コマンドで行う。
 
 ### write_id 規約
 
