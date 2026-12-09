@@ -81,7 +81,7 @@ git diff --stat origin/<base>...origin/pr/<N>
 | 重複ファイル | 他の対象 PR と変更ファイルが重なるか (PR 番号とファイル数) |
 | fork | `headRepositoryOwner` が origin と違う PR は branch に push できないため、conflict があれば保留 |
 
-diff が大きい・意図が読み切れない PR は、判断材料として `Skill({skill: "code-review", args: "high <PR 番号>"})` を回してよい
+diff が大きい・意図が読み切れない PR は、判断材料として `Skill({skill: "code-review", args: "medium <PR 番号>"})` を回してよい
 (read-only。`--comment` / `--fix` を付けない)。
 
 各 PR を `merge 可` / `要修正` / `保留` に分け、理由を 1 行で書く。例: CI fail・review needs-fix・成功条件の未達は

@@ -59,7 +59,7 @@ description: Issue 番号から、実装・/code-review・draft PR・見張り�
 
 ## Step 4. 自己レビュー
 
-1. draft PR を作る前に `/code-review` を差分に回す (effort は既定 `medium`、大きい差分・危ない場所は `high`)。`/code-review` は別の context で走る (不変則 9)。
+1. draft PR を作る前に `/code-review` を差分に回す (effort は `medium`)。`/code-review` は別の context で走る (不変則 9)。
    `/code-review` が skill の一覧に無いか、呼んで失敗したときだけ、built-in の `general-purpose` の Agent (別の context) に差分の correctness レビューを頼む。prompt に「編集・コミット・push をしない」と書き、`op-skill:*` の expert は使わない。それもできなければ PR 本文に書いて人に上げる。
 2. 指摘は `references/watch-pass.md`「レビューの指摘」と同じ扱いで直す。
 3. 直したら Step 3 のうち関係するものを再実行し、コミットして push する。

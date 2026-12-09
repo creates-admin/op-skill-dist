@@ -10,18 +10,7 @@ OP skill が spawn する expert にどの model を割り当てるかの正本�
 - Fable は自動選択も提案もしない。人間が自分から指定した write spawn のみ (§7.2)。
 - Haiku はどの mapping にも出ない。
 
-## §2 task_complexity 区分 (apply 向け)
-
-| 区分 | 意味 | 例 |
-|---|---|---|
-| `routine` | 既存パターン直適用 | token / rename / 典型 null チェック / clippy 修正 |
-| `extension` | 既存パターン拡張 | 既存 endpoint に field 追加、既存 hook の拡張 |
-| `design` | 新規設計含む | 新規 feature 設計 / 新規 domain object / 新規 workflow |
-| `integration` | silent fork 統合 / cross-module 横断 | 重複実装の統合点設計、多 module 同期変更、migration 同時実装 |
-| `api-design` | API 契約 / 後方互換 / 拡張点判断 | 公開 API 変更、契約設計、命名規約決定 |
-
-- Issue 単位の属性。複数 Issue をまとめて 1 体に渡すときは最も重い Issue で決める。
-- Issue 起票時 (op-plan / op-architect / op-scan / op-patrol) に本文へ書くか、無ければ apply を spawn する controller が Issue 本文から判定する。
+## §2 (欠番)
 
 ## §3 区画 complexity 区分 (op-scan / op-patrol audit 向け)
 
@@ -52,12 +41,11 @@ OP skill が spawn する expert にどの model を割り当てるかの正本�
 
 - `complex` / `critical` 区画は Opus、`single` / `typical` は Sonnet。
 - test-expert は区画によらず Sonnet。
-- feature-expert (op-scan `--include-feature` 時のみ audit に登場) は §5.3 と同じ規則 (未判定は Sonnet)。
+- feature-expert (op-scan `--include-feature` 時のみ audit に登場) は Sonnet。
 
-### §5.3 apply (expert × task_complexity)
+### §5.3 apply
 
-- `design` / `integration` / `api-design` は Opus、`routine` / `extension` は Sonnet。全 apply expert 共通 (ux-ui-audit-expert は apply しない)。
-- 1 体に複数 Issue を渡すときは最も重い task_complexity で決める (Issue ごとに切り替えない)。
+- apply は Opus。全 apply expert 共通 (ux-ui-audit-expert は apply しない)。
 
 ## §6 controller の決定フロー
 
@@ -116,7 +104,6 @@ read-only = repo のコードを変更しない spawn (文章生成も含む)。
 
 | 状況 | 挙動 |
 |---|---|
-| `task_complexity` が unset | `extension` 扱い (Sonnet) |
 | 区画 complexity が unset (`op-config.yaml` なし) | `typical` 扱い (Sonnet) |
 | Opus が rate limit / 不可用 | Sonnet に degrade し、PR 本文 / 完了報告に明記する |
 | 手動 model 指定 / spawn 引数に `fable` (F6 違反) | 無視して §5 mapping の値で spawn する |

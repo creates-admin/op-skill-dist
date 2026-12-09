@@ -5,7 +5,7 @@ project 単位の OP skill 設定ファイル `op-config.yaml` の schema 正本
 ## §1 ファイル配置
 
 - 配置先: プロジェクトルート直下 `op-config.yaml` (YAML 1.2、UTF-8)
-- 未配置時: `model-selection.md` §9.1 の暫定値 (`typical` 区画 / `extension` task_complexity = Sonnet) に従う
+- 未配置時: `model-selection.md` §9.1 の暫定値 (`typical` 区画 = Sonnet) に従う
 - 優先順位: CLI flag > env var (`OP_FABLE_DISABLE` / `OP_REVIEW_*` 等、対応する key のみ) > `op-config.yaml` > 既定値
 
 ## §4 `domain_tags`
