@@ -1,6 +1,6 @@
 ---
 name: op-patrol
-description: 警備員的にリポジトリを巡回監査するスキル。明示 scope ではなく repo map と GitHub Issue Ledger に基づき、リスク重み・腐敗度・変更頻度から区画 (module / feature) を選定して read-only audit し、Critical/High だけを Issue 化する。巡回履歴は専用 GitHub Issue (Patrol Ledger) の body で管理し、ローカルキャッシュは持たない。「巡回」「op-patrol」「patrol」「警備」「定期監査」等のキーワードで起動。
+description: リスクと放置期間から区画を選んで巡回監査し、Critical/High だけを起票する (履歴は Patrol Ledger)。scope を決めずに定期的に見回るときに使う。「巡回」「定期監査」で起動。
 ---
 
 # op-patrol: リスク重み付き巡回監査 (GitHub Issue Ledger 方式)

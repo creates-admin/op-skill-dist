@@ -1,6 +1,6 @@
 ---
 name: op-explore
-description: op-plan / op-architect の上流で方向性を決める発散スキル。本質質問でヒアリングし、/design Artifact に複数案のモックを並べて人間が選び、モック URL と決定事項を decision record に残して op-plan / op-architect へ渡す。「op-explore」「ヒアリング」「モック」「発散」「方向性を決めたい」「複数パターン見たい」等のキーワードで起動。
+description: op-plan / op-architect の前に、ヒアリングと複数案のモックで方向性を決める。「方向性を決めたい」「複数パターン見たい」で起動。
 effort: max
 ---
 

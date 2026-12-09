@@ -1,6 +1,6 @@
 ---
 name: op-merge
-description: open PR を監査し、依存と変更ファイルの重なりからマージ順を決め、人が名指しした PR だけを 1 本ずつ直列でマージするスキル (積み重ねは一番上からまとめて)。コンフリクトは merge commit で解消し、CI green を確認してからマージし、紐づく Issue の close と worktree の片付けまで行う。「マージ」「op-merge」「取り込み」「PR 整理」等のキーワードで起動。
+description: open PR を監査してマージ順を決め、人が名指しした PR だけをマージする (積み重ねは一番上からまとめて)。「マージ」「PR 整理」で起動。
 effort: high
 ---
 

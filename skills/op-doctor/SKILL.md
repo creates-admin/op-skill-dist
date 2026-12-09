@@ -1,6 +1,6 @@
 ---
 name: op-doctor
-description: コードでなく「環境・依存・toolchain・lockfile・CI・OSV・実機検証ハーネス」の repo 健康診断を行う独立 OP skill。7 項目を診断して OP Doctor Report を出し、Critical/High のみ Issue を起票する。「op-doctor」「健康診断」「環境診断」「doctor」「依存チェック」「toolchain」「lockfile」等のキーワードで起動。
+description: 環境・依存・toolchain・lockfile・CI・実機検証ハーネスを診断し、Critical/High だけを起票する。コードは見ない。「健康診断」「環境診断」で起動。
 ---
 
 # op-doctor: 環境・依存・toolchain の repo 健康診断

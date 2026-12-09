@@ -1,6 +1,6 @@
 ---
 name: op-rules
-description: canonical spec (`.claude/rules/`) の人間向け派生 HTML ビューアを起動する独立 skill。`op rules render` でスナップショット HTML を生成して `file://` で開くか、`op rules serve` でローカル HTTP サーバ (常に最新コード fetch) を立てる。正本は read-only で参照するだけ (write は op-spec 専任)。「op-rules」「rules viewer」「正本ビューア」「正本を俯瞰」「rules render」「rules serve」「spec を眺めたい」等のキーワードで起動。
+description: 正本 (.claude/rules/) を人が読むための HTML ビューアを開く。正本は読むだけ。「正本ビューア」「rules を眺めたい」で起動。
 ---
 
 # op-rules: canonical spec ビューア起動

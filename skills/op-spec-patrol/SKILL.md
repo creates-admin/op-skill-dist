@@ -1,6 +1,6 @@
 ---
 name: op-spec-patrol
-description: canonical spec (.claude/rules/) を警備員的に巡回するスキル。機械 drift は CLI で検出し、索引再生成と cite 降格だけを auto-fix する。domain drift (正本⟷code の意味的乖離) は spec-expert で監査 + refute し、Spec Patrol Ledger に記録して op-spec へ回す (起票しない)。「op-spec-patrol」「正本巡回」「spec patrol」「canonical spec 監査」等のキーワードで起動。
+description: 正本 (.claude/rules/) を巡回し、機械的なずれを直し、意味のずれを op-spec へ回す (起票しない)。「正本巡回」で起動。
 ---
 
 # op-spec-patrol: canonical spec の警備員的巡回

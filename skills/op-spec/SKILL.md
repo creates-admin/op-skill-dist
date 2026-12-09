@@ -1,6 +1,6 @@
 ---
 name: op-spec
-description: 正本 (.claude/rules/<feature>.md) を対話で育てるスキル。pending issue を feature 主役で worklist 化し、spec-expert spawn で「正本 ⟷ code ⟷ human」3 者照合 → align → 正本 write + issue verdict まで回す。「op-spec」「正本」「cultivation」「仕様照合」「issue 整理」等のキーワードで起動。
+description: 正本 (.claude/rules/) を、正本・コード・人の 3 者で照合して対話で育てる。「正本」「仕様照合」で起動。
 effort: medium
 ---
 

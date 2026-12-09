@@ -1,10 +1,6 @@
 ---
 name: op-cleanup
-description: >
-  失敗 worktree / 失敗 run 残骸 / stale PR / stale auto-report Issue の後始末を行う独立 OP skill。
-  two-tier 設計 (Tier1=機械判定 auto / Tier2=人間 gate) で stale 資産を集約する。
-  branch は扱わない (op-sweep に委譲)。dry-run デフォルト、--apply で Tier1 を実行。
-  「op-cleanup」「stale 資産掃除」「worktree 掃除」「放置 PR」「陳腐化 Issue」等のキーワードで起動。
+description: 失敗 worktree・stale PR・stale auto-report Issue の後始末をする (branch は op-sweep)。既定は dry-run、--apply で機械判定の分を実行する。「放置 PR」「worktree 掃除」で起動。
 ---
 
 # op-cleanup: stale 資産の two-tier 後始末

@@ -1,6 +1,6 @@
 ---
 name: op-verify
-description: 実機検証ハーネスを導入・実行・育成するスキル。--init は stack (Web / Tauri) を診断し、テンプレートからハーネスと .claude/skills/verify/SKILL.md (どのセッションでも読まれる検証の手順) を作り、op verify conformance が通るまで仕上げて PR。通常モードは対象 branch / PR でハーネスを起動し、verify-runner が実機で操作して証跡を残し、停止して結果を記録する。--grow は記録された gap と regression spec 昇格候補を人間が選び、ハーネスと verify SKILL.md へ還元して PR。--provision-windows は Windows 検証の環境の不足を見つけて準備を提案し、人間の承認後にスクリプトで行う。起票はしない。「op-verify」「実機検証」「ハーネス導入」「verify harness」「動作確認」等のキーワードで起動。
+description: 実機検証ハーネスの導入 (--init)・実機での検証・育成 (--grow) を行う。アプリを実際に動かして確かめたいときに使う。起票はしない。「実機検証」「動作確認」で起動。
 ---
 
 # op-verify: 実機検証ハーネスの導入 / 実機検証 / 育成

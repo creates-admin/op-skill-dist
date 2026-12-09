@@ -1,6 +1,6 @@
 ---
 name: op-thread
-description: Issue 番号から、実装 → 検証 → /code-review → draft PR → 見張り → 名指しの「マージして」でマージ → Issue を閉じる、までを 1 つのセッションで進める。積み重ね PR を含む。Project のスレッド・Project の外のクラウド・手元の Claude Code のどこでも同じ手順で動く。「op-thread」「Issue #N を進めて」「この Issue を PR まで」等で起動。
+description: Issue 番号から、実装・/code-review・draft PR・見張り・名指しのマージ・Issue を閉じるまでを 1 つのセッションで進める。「この Issue を進めて」で起動。
 ---
 
 # op-thread: Issue から PR のマージまでを 1 つのセッションで進める

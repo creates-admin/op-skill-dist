@@ -1,6 +1,6 @@
 ---
 name: op-scan
-description: デフォルト 6 expert (debug / refactor / optimize / security / ux-ui / design) を並列 spawn して観点別にコードベースを audit し、Critical/High だけを GitHub Issue として起票するスキル。test / feature は --include で追加。--from-issue で人間立て Issue を指示書フル版に正規化する。「スキャン」「op-scan」「監査」「Issue 起票」「正規化」等のキーワードで起動。
+description: 観点ごとの expert でコードベースを監査し、Critical/High だけを起票する。--from-issue で人の Issue を指示書に整える。scope を決めて一度見るときに使う。「スキャン」「監査」で起動。
 ---
 
 # op-scan: 観点別並列 audit + Issue 起票

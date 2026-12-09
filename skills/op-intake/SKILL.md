@@ -1,6 +1,6 @@
 ---
 name: op-intake
-description: 要望・監査の finding・人の Issue・scout の報告のどれからでも、振り分けの材料と op-depends-on を含む指示書の Issue を、一覧確認と人の承認を経て起票する「起票の管理」スキル。「起票して」「Issue にして」「下書きを起票」「op-intake」等のキーワードで起動。Project のスレッド・Project の外のクラウド・ローカルで同じ手順で動く。
+description: 要望・finding・人の Issue・scout の報告から、指示書の Issue を一覧確認と人の承認を経て起票する。「起票して」「Issue にして」で起動。
 effort: high
 ---
 

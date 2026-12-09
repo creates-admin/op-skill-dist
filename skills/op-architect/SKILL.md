@@ -1,6 +1,6 @@
 ---
 name: op-architect
-description: 新規プロジェクトの初期構築 + ADR 必要な大規模設計判断を対話で進めるスキル。決定事項を ADR 化し、初期マイルストーンを指示書 Issue として起票する。「op-architect」「ADR」「初期構築」「アーキ設計」等のキーワードで起動。機能追加 (ADR 不要) は op-plan を使う。
+description: 新規プロジェクトの初期構築と ADR が要る設計判断を対話で決め、初期マイルストーンを起票する。ADR が要らない機能追加は op-plan。「初期構築」「ADR」で起動。
 effort: max
 ---
 
