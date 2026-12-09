@@ -190,11 +190,11 @@ apply expert が返す完了報告の正本。
 | `modified_files` | `status: completed` 時必須 | |
 | `commits_added` | ✓ | SHA 文字列の配列 (`string[]`)。apply は 1 件以上、exploration-only spawn は `[]`。object でラップしない (`[{"sha": ...}]` は不可)。短縮 SHA (7 桁以上) 可 |
 | `verification_executed` / `verification_results` | ✓ | Verification Ladder Level 1〜3 |
-| `code_review_invoked` | ✓ | apply Run Mode では原則 `true`。`false` が正当なのは (a) exploration-only spawn、(b) expert 固有 skip 条件に該当し `code_review_skip_reason` に理由を書いた場合、(c) spawn prompt が自己検証の code-review を省くよう指示した場合 (`apply-completion-checklist.md` §2-A) のみ (mode 表は `apply-completion-checklist.md` §1、skip 条件は §5)。呼べなかったときの書き方は同ファイル「呼べないとき」 |
+| `code_review_invoked` | ✓ | apply Run Mode では原則 `true`。`false` が正当なのは (a) exploration-only spawn、(b) expert 固有 skip 条件に該当し `code_review_skip_reason` に理由を書いた場合、(c) controller 経由の apply (`apply-completion-checklist.md` §2-A) のみ (mode 表は `apply-completion-checklist.md` §1、skip 条件は §5)。呼べなかったときの書き方は同ファイル「呼べないとき」 |
 | `code_review_result` | `code_review_invoked: true` 時必須 | |
 | `code_review_skip_reason` | `code_review_result: "skip"` 時、または apply Run Mode で `code_review_invoked: false` 時に必須 | |
 | `code_review_effort` | optional | spawn 時に渡した effort の転写 (`model-selection.md` §5.5) |
-| `self_review_result` / `self_check_blocked` | controller 経由かつ `status: completed` 時必須 (§2-A で code-review を省いたときは `self_review_result: "skip"`・`self_check_blocked: false`) | 欠落時は fail-closed (PR 作成へ進まない)。`blocked` / `partial` は対象外。`self_check_blocked: true` なら完了扱いせず人間 gate / 再委任へ。Direct apply は省略可 |
+| `self_review_result` / `self_check_blocked` | controller 経由かつ `status: completed` 時必須 (§2-A のとおり `self_review_result: "skip"`・`self_check_blocked: false`) | 欠落時は fail-closed (PR 作成へ進まない)。`blocked` / `partial` は対象外。`self_check_blocked: true` なら完了扱いせず人間 gate / 再委任へ。Direct apply は省略可 |
 | `assumptions` / `needs_human_decision` | 推奨 | |
 | `blocked_actions` | `needs_human_decision.required: true` 時必須 | |
 | `delegated_test_issue_request` | 任意 | apply 中に見つけた本 Issue 外のテスト不足を test-expert 向けの起票要求として返す (各要素 `{title, files, reason}`)。expert は起票しない。起票は controller が `_shared/filing-gate.md` 経由で行う |

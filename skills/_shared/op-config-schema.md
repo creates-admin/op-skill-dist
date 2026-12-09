@@ -46,7 +46,7 @@ craft floor の一貫性検査が読む数値 baseline。Hard blocker 一覧の�
 
 ## §12 `design_system`
 
-`_shared/design-system.md` と op-component が読む。未設定なら designer-expert の Summary Mode で探す。
+`_shared/design-system.md` と op-component が読む。未設定なら op-component のフェーズ0 で探す。
 
 | key | 型 | 例 | 意味 |
 |---|---|---|---|

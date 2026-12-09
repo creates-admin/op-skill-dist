@@ -1,6 +1,6 @@
 ---
 name: op-merge
-description: open PR を監査し、依存と変更ファイルの重なりからマージ順を決め、人が名指しした PR だけを 1 本ずつ直列でマージするスキル (積み重ねは一番上からまとめて)。コンフリクトは expert に merge commit で解消させ、CI green を確認してからマージし、紐づく Issue の close と worktree の片付けまで行う。「マージ」「op-merge」「取り込み」「PR 整理」等のキーワードで起動。
+description: open PR を監査し、依存と変更ファイルの重なりからマージ順を決め、人が名指しした PR だけを 1 本ずつ直列でマージするスキル (積み重ねは一番上からまとめて)。コンフリクトは merge commit で解消し、CI green を確認してからマージし、紐づく Issue の close と worktree の片付けまで行う。「マージ」「op-merge」「取り込み」「PR 整理」等のキーワードで起動。
 effort: high
 ---
 
@@ -8,14 +8,14 @@ effort: high
 
 ## 不変則
 
-- **Direct Mode 固定** (`_shared/invocation-mode.md`)。spawn した expert は OP-managed。
-- **名指しされた PR だけをマージする**。フェーズ3 で人が PR 番号を名指しして「マージして」と言ったものだけを、その順で実行する。
+- Direct Mode 固定 (`_shared/invocation-mode.md`)。Agent に渡すときは OP-managed で渡す。
+- 名指しされた PR だけをマージする。フェーズ3 で人が PR 番号を名指しして「マージして」と言ったものだけを、その順で実行する。
   積み重ねは一番上の番号で名指しをもらう。マージの決まりの正本は op-thread の `references/github-rest.md`「マージ」。
-- **司令官はコードを編集しない**。コンフリクト解消は expert に委譲する (`_shared/expert-spawn.md`)。
-- **履歴を書き換えない**。rebase / force-push / reset はしない。base の取り込みは merge commit で行う。
-- **CI red のままマージしない**。
-- **保留を黙って飛ばさない**。保留した PR は理由と人間がやることを完了報告に必ず載せる。
-- 監査の判定は gate 表ではなく司令官の判断。判定には必ず根拠を添える。
+- コンフリクトはこのセッションが merge commit で解消する。Agent に渡すかは `_shared/expert-spawn.md`「spawn するか」。
+- 履歴を書き換えない。rebase / force-push / reset はしない。base の取り込みは merge commit で行う。
+- CI red のままマージしない。
+- 保留を黙って飛ばさない。保留した PR は理由と人間がやることを完了報告に載せる。
+- 監査の判定は gate 表ではなくこのセッションの判断。判定には根拠を添える。
 - spawn の `subagent_type` は `op-skill:<name>` (`_shared/expert-spawn.md`「Plugin scoped-name 規約」)。
 - remote branch は削除しない (op-sweep の担当)。
 
@@ -130,7 +130,7 @@ draft なら op-thread の `references/github-rest.md`「draft / ready の切り
   (merge 方式。rebase はしない) で base を取り込み 4-3 へ。
 - どちらでもなければ 4-3 へ。
 
-### 4-2. コンフリクト解消 (expert に委譲)
+### 4-2. コンフリクト解消
 
 fork PR なら保留。それ以外は PR head から worktree を作る (`_shared/worktree-ops.md`):
 
@@ -139,8 +139,11 @@ op run worktree create --task-prefix merge-pr<N> --base-ref <headRefName> --base
 # → details の worktree_path / task_id を控える (local branch は auto/merge-pr<N>-<ts>)
 ```
 
-expert は紐づく Issue を `op run expert-resolve` で解決した apply expert (marker の値を直接 `subagent_type` にしない。
-`needs_human_decision` / 解決不能 / Issue が無い場合は `feature-expert`):
+worktree で `git merge --no-ff origin/<base>` を行い、このセッションが解消する。
+
+- 両側の意図 (PR の本文・紐づく Issue の成功条件と、この run でマージした PR の変更) を保つ。一方の変更を捨てる・仕様判断が要る衝突は解消せず保留にする。
+- 方法論は紐づく Issue の apply expert の skill を Skill `op-skill:expert-<名前>` で読み込む (`<名前>` は expert 名から `-expert` を外したもの。`designer-expert` だけは `expert-design`)。その skill の自己検証の code-review は行わない。
+  expert は `op run expert-resolve` で決める。Issue が無い・解決できないときは `feature-expert`:
 
 ```bash
 # BODY / LABELS_JSON はフェーズ2 の `op issue view <M> --include meta` で得た本文とラベル名配列
@@ -149,22 +152,12 @@ jq -n --argjson n <M> --arg body "$BODY" --argjson labels "$LABELS_JSON" \
   | jq -r '.payload.apply_expert // "feature-expert"'
 ```
 
-spawn の prompt は `references/spawn-prompts.md`「コンフリクト解消の expert」。
-
-- `status: completed` かつ検証 pass → 4-2-r (軽量レビュー) → pass なら司令官が
-  `git -C <worktree_path> push origin HEAD:<headRefName>` (fast-forward のみ。拒否されたら PR が更新されているので保留) → 4-3。
-- `needs_human_decision` / 検証 fail / `blocked` → 保留。`op run worktree cleanup --task-id <task_id> --failure` で隔離し、
-  隔離先と expert の報告を完了報告に載せる。
-
-#### 4-2-r. 解消 commit の軽量レビュー (別 context)
-
-解消した expert とは別 context の built-in agent に、**解消 commit だけ**を read-only でレビューさせる
-(`/code-review` は commit 単位を対象にできないため。PR 全体は PR を出した側の `/code-review` で済んでいる前提)。
-
-prompt は `references/spawn-prompts.md`「解消 commit の軽量レビュー」。
-
-- `pass` → push して 4-3。
-- `fail` → push せず保留。worktree を `--failure` で隔離し、findings を完了報告に載せる。
+- 解消したら対象 repo の CLAUDE.md の検証コマンド (無ければ `_shared/project-profile.md`) を走らせ、pass したら merge commit を作る。解消に要る箇所以外は編集しない。
+- 両側の変更が残っていることを確かめる: `git show --cc <merge sha>` で解消した hunk を見て、`git diff <headRefOid> <merge sha>` に base 側の変更 (この run でマージした PR の hunk) が取りこぼし・巻き戻し無しで入っていること。
+- worktree のブランチに `/code-review` を 1 回回す (effort `medium`、read-only)。base が default branch でないときは PR の差分の外の指摘を外す。解消で入った不具合は直して検証をやり直し、追加のコミットにする。解消と関係の無い既存の指摘は完了報告に書く。
+- `git -C <worktree_path> status --porcelain` が空になったら `git -C <worktree_path> push origin HEAD:<headRefName>` (fast-forward のみ。拒否されたら PR が更新されているので保留) → 4-3。
+- 解消できない・検証が fail・解消で入った不具合が直せない → 保留。`op run worktree cleanup --task-id <task_id> --failure` で隔離し、隔離先と理由を完了報告に載せる。
+- 互いに重ならない大きな解消を並べるときだけ Agent に渡してよい。`isolation` は付けず、作業ディレクトリに `<worktree_path>` を渡す。prompt は `_shared/expert-spawn.md`「パターン2: apply 用」の中身 (「自己検証の code-review は省く」を含む) で、両側の変更の確かめと `/code-review` はこのセッションが行う。
 
 ### 4-3. CI 待ち
 

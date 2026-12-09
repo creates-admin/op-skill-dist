@@ -33,6 +33,14 @@ plugin 内 component は `op-skill:` prefix 付きで登録される。Agent too
 - 呼出側はその verdict を受けたら、同じ run の残りを subagent に頼らず、その手順書を自分の context で実行して配下を直接 spawn する
 - 環境変数やホスト種別から推測して事前に切り替えない (判定は subagent 自身のツール一覧だけで行う)
 
+## spawn するか
+
+subagent は context を作り直して読み直し、呼び出し側はその報告をまた読むので、費用と時間が増える。
+
+- 渡すのは、互いに重ならない大きな作業 (別々の区画の監査、別々のモジュールの実装) を並べるときと、道具や環境の都合で別の agent が要るとき (verify-runner など) だけ。
+- 数回の読み書きで済む作業と、確かめ直し・レビューは渡さない (`/code-review` は別 context で走る built-in なので別)。
+- 1 体で済むなら 1 体にする。渡したら、報告の中身をやり直さずに使う。
+
 ## spawn の2パターン
 
 prompt 冒頭に「あなたはこのコードを <書いた / 書いていない>」を明記する (review は「書いていない」)。
@@ -47,7 +55,7 @@ prompt 冒頭に「あなたはこのコードを <書いた / 書いていな�
 
 - `isolation: "worktree"` 必須。model は `model-selection.md` §5.3 (人間が自分から指定した spawn のみ `fable`、§7.2)
 - prompt は `spawn-prompt-common.md` §1 / §2 (apply) / §4 を含み、ブランチ名・base SHA (`BASE_SHA`)・触ってよいファイルを明示する
-- commit まで行い push しない (push は司令官)。返却は `_shared/expert-report-schemas.md`「修正完了報告 schema」
+- commit まで行い push しない (push は呼び出し側)。prompt に「自己検証の code-review は省く」と書く (`apply-completion-checklist.md` §2-A)。返却は `_shared/expert-report-schemas.md`「修正完了報告 schema」
 - review は apply とは別 context の `/code-review` で行う (expert を review に spawn しない)
 
 ### 正本 (.claude/rules) の Read

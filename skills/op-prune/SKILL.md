@@ -1,6 +1,6 @@
 ---
 name: op-prune
-description: 区画単位でコードベースの衛生を戻すスキル。モード省略時は両方を順に回す。--comments は増えすぎたコメントを必要最小限に削り、--tests は形骸化したテストを実バグを防ぐものだけに整理する。検出 → 人間承認 → expert が worktree で apply → PR。起票はしない。「op-prune」「コメント削除」「コメント掃除」「テスト整理」「ゴミテスト」等のキーワードで起動。
+description: 区画単位でコードベースの衛生を戻すスキル。モード省略時は両方を順に回す。--comments は増えすぎたコメントを必要最小限に削り、--tests は形骸化したテストを実バグを防ぐものだけに整理する。検出 → 人間承認 → worktree で直す → PR。起票はしない。「op-prune」「コメント削除」「コメント掃除」「テスト整理」「ゴミテスト」等のキーワードで起動。
 ---
 
 # op-prune: コメント / テストの衛生
@@ -45,15 +45,9 @@ CLAUDE.md の規約 (例: 全関数に概要ヘッダ) が求めるコメント�
 
 ## フェーズ1: 検出 (read-only)
 
-区画ごとに expert を 1 体 spawn する (exploration-only、model は `~/.claude/skills/_shared/model-selection.md` §5.2)。
-
-| モード | subagent_type | フェーズ名 |
-|---|---|---|
-| `--comments` | `op-skill:refactor-expert` | prune-comments-detect |
-| `--tests` | `op-skill:test-expert` | prune-tests-detect |
-
-spawn prompt には `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 (§2 は exploration-only)、「あなたはこのコードを書いていません」、
-区画に対応する `.claude/rules/<feature>.md` があれば Read してから着手する旨の 1 行と、`references/spawn-prompts.md`「検出」の本文 (判断基準・返却の JSON) を含める。
+区画を読んで候補を出す。判断基準と返す形は `references/spawn-prompts.md`「検出」。方法論は Skill で読み込む (`--comments` は `op-skill:expert-refactor`、`--tests` は `op-skill:expert-test`)。
+区画に対応する `.claude/rules/<feature>.md` があれば先に Read する。区画が複数あって大きいときだけ、区画ごとに Agent に渡してよい
+(`subagent_type` は `--comments` が `op-skill:refactor-expert`、`--tests` が `op-skill:test-expert`。exploration-only、spawn prompt は `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 と同「検出」の本文)。
 
 | モード | action |
 |---|---|
@@ -77,14 +71,11 @@ op run worktree create --task-prefix "prune-<comments|tests>" --base-ref "<BASE_
 # → payload の task_id / worktree_path / branch を控える
 ```
 
-同種の expert を新規に spawn する (isolation は付けない。作業場所は上の worktree)。spawn prompt は `spawn-prompt-common.md` §1〜§5
-(§2 は apply、フェーズ名 = prune-apply) と `references/spawn-prompts.md`「apply」の本文を含める。
+worktree でこのセッションが承認済みの items だけを変える。守ることは `references/spawn-prompts.md`「apply」。方法論はフェーズ1 と同じ Skill で読み込み、その skill の自己検証の code-review は行わない。
 
 検証は `project-profile.md`「Verification Ladder」Level 1〜2 (comments で公開 API の doc を触ったら Level 3)。
-
-完了後は `~/.claude/skills/_shared/apply-completion-verify.md` に従う
-(`op apply verify-commit --worktree <worktree_path> --base-ref <BASE_REF> --reported-json '<commits_added>'`、分岐は同ファイル §2-3 / §2-4)。
-隔離に至ったら `op run worktree cleanup --task-id <task_id> --failure` して報告する。
+コミットしたら worktree のブランチに `/code-review` を 1 回回し (effort `medium`、read-only)、指摘を直して追加のコミットにする。`git -C <worktree_path> status --porcelain` が空になってからフェーズ4 へ進む。
+直せない・検証が通らないときは `op run worktree cleanup --task-id <task_id> --failure` して報告する。
 
 ## フェーズ4: PR
 
@@ -97,7 +88,7 @@ op pr create --base "<BASE_REF>" --head "<branch>" --title "prune(<comments|test
 ```
 
 - 本文: 区画、承認した items の表 (action と reason)、実行した検証 Level。tests は故障注入の結果・quarantine / delete の削除根拠
-  (test-expert の完了報告から転記)・次に物理削除できる時期。
+  (expert-test の削除根拠テンプレの形)・次に物理削除できる時期。
 - worktree は残す (マージ後に op-merge / op-cleanup が片付ける。`~/.claude/skills/_shared/worktree-ops.md`「cleanup タイミング」)。
   push か PR 作成に失敗したら `--failure` で隔離して報告する。
 

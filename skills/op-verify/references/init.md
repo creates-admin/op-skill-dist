@@ -3,7 +3,7 @@
 ## テンプレート
 
 テンプレートは `<skill_dir>/templates/` にある。skill_dir はこの skill の Base directory (Skill 読み込み時に表示される絶対パス)。
-相対パスは plugin 配布では解決しないため、司令官が絶対パスに解決して expert に渡す。
+相対パスは plugin 配布では解決しないため、絶対パスに解決して使う。
 
 | パス | 内容 |
 |---|---|
@@ -14,12 +14,10 @@
 
 ## 手順
 
-1. 診断 (read-only): `op-skill:feature-expert` を exploration-only で spawn する (model は Sonnet)。
-   spawn prompt は `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 (§2 は exploration-only) と次を含める:
+1. 診断 (read-only): このセッションが `~/.claude/skills/_shared/verify-harness.md` を読み、この repo に契約どおりのハーネスを置くための材料を集める。
+   集めるもの:
 
    ```
-   ~/.claude/skills/_shared/verify-harness.md を Read し、この repo に契約どおりのハーネスを置くための材料を集める。
-   返却 (JSON のみ):
      { "stack": "web | tauri | other",
        "targets": [ { "name": "<target 名>", "launch": "<起動コマンド>", "port_option": "<ポートの渡し方 (引数 / 環境変数)>",
                       "fixed_port_sources": ["<ポートを固定している箇所 file:line>"] } ],
@@ -40,30 +38,22 @@
    # → payload の task_id / worktree_path / branch を控える
    ```
 
-   `<skill_dir>` は「テンプレート」のとおり絶対パスに解決して渡す。
-   `op-skill:feature-expert` を新規に spawn する (isolation は付けない。model は Opus = `model-selection.md` §5.3 の `integration`)。
-   spawn prompt は `spawn-prompt-common.md` §1〜§5 (§2 は apply、フェーズ名 = verify-init-apply) と次を含める:
+   worktree でこのセッションが実装する。方法論は Skill `op-skill:expert-feature` で読み込む (その skill の自己検証の code-review は行わない)。
+   指示書は承認済みの導入計画、契約は `~/.claude/skills/_shared/verify-harness.md`。`<skill_dir>` は「テンプレート」のとおり絶対パスに解決する。
 
-   ```
-   作業ディレクトリ: <worktree_path> (branch <branch>、base <BASE_SHA>)。push はしない。
-   指示書: 承認済みの導入計画 (下に貼る) が Issue 指示書に当たる。契約は ~/.claude/skills/_shared/verify-harness.md。
-   手本: <skill_dir>/templates/common/verify-harness.mjs と <skill_dir>/templates/<web|tauri-linux>/ (絶対パス)。
-     両方の .mjs を計画の置き場所へコピーし、stack.mjs の TODO を計画どおりに直す。op-config.snippet.yaml を op-config.yaml の
-     verify_harness 節として足し、コマンドのパスを置き場所に合わせる。.gitignore に計画の行を足す。
-     <skill_dir>/templates/common/verify-skill.md を .claude/skills/verify/SKILL.md へコピーし、冒頭のコメントどおりに値を
-     verify_harness の宣言から埋めてコメントを消す (既にあるファイルは計画で承認された差分だけ直す)。
-   触ってよいもの: ハーネスのファイル、op-config.yaml の verify_harness 節、.gitignore、.claude/skills/verify/SKILL.md、計画で承認された依存の追加。
-     アプリのコードやポートの固定をやめるための変更が要るなら実施せず needs_human_decision で返す。
-   検証: `op verify conformance --dir <worktree_path>` が exit 0 になるまで直す。最後の出力 JSON を完了報告に含める。
-   完了報告は expert-report-schemas.md「修正完了報告 schema」(issue: null / cluster_id: "verify-init")。
-   ```
+   - 手本は `<skill_dir>/templates/common/verify-harness.mjs` と `<skill_dir>/templates/<web|tauri-linux>/`。両方の .mjs を計画の置き場所へコピーし、stack.mjs の TODO を計画どおりに直す。
+   - `op-config.snippet.yaml` を op-config.yaml の `verify_harness` 節として足し、コマンドのパスを置き場所に合わせる。`.gitignore` に計画の行を足す。
+   - `<skill_dir>/templates/common/verify-skill.md` を `.claude/skills/verify/SKILL.md` へコピーし、冒頭のコメントどおりに値を `verify_harness` の宣言から埋めてコメントを消す (既にあるファイルは計画で承認された差分だけ直す)。
+   - 触ってよいもの: ハーネスのファイル、op-config.yaml の `verify_harness` 節、`.gitignore`、`.claude/skills/verify/SKILL.md`、計画で承認された依存の追加。
+     アプリのコードやポートの固定をやめるための変更が要るなら行わず、人に上げる。
+   - 区切りごとに worktree のブランチにコミットする。push は 5 の PR の手順で行う。
 
-4. 完了後は `~/.claude/skills/_shared/apply-completion-verify.md` に従う
-   (`op apply verify-commit --worktree <worktree_path> --base-ref <BASE_REF> --reported-json '<commits_added>'`)。
-   続けて司令官が `op verify conformance --dir <worktree_path>` を自分で実行し、exit 0 を確かめる (自己申告だけで PR にしない)。
-   `.claude/skills/verify/SKILL.md` も Read し、先頭が `name: verify` の frontmatter で、`{{` とひな形のコメントが残っておらず、
-   コマンドが `verify_harness` の start / smoke / stop と一致し、`git -C <worktree_path> ls-files --error-unmatch .claude/skills/verify/SKILL.md` が exit 0 であることを確かめる。
-   fail なら failures を添えて同じ expert に 1 回だけ戻す。それでも fail なら `op run worktree cleanup --task-id <task_id> --failure` して報告する。
+4. 終わりの条件。満たすまで直す。直せなければ `op run worktree cleanup --task-id <task_id> --failure` して報告する。
+   - `op verify conformance --dir <worktree_path>` が exit 0。
+   - `.claude/skills/verify/SKILL.md` の先頭が `name: verify` の frontmatter で、`{{` とひな形のコメントが残っておらず、
+     コマンドが `verify_harness` の start / smoke / stop と一致し、`git -C <worktree_path> ls-files --error-unmatch .claude/skills/verify/SKILL.md` が exit 0。
+   - worktree のブランチに `/code-review` を 1 回回し (effort `medium`、read-only)、指摘を直して追加のコミットにした。
+   - 最後に `git -C <worktree_path> status --porcelain` が空。
 5. PR: SKILL.md の「PR」の手順で作る。タイトルは `verify(init): <stack> harness`。
 
 verify SKILL.md は `verify_harness` に start / stop / smoke があるときだけ扱う (`verify-harness.md` §8)。
@@ -71,7 +61,7 @@ verify SKILL.md は `verify_harness` に start / stop / smoke があるときだ
 ## verify SKILL.md だけを足す
 
 1. ひな形を `verify_harness` の宣言で埋めた案を人間に示して承認を得る (gitignore の例外が要ればそれも)。キャンセルならここで終了する。
-2. apply: 「手順」の 3 と同じ手順 (task-prefix `verify-skill`、フェーズ名 verify-skill-apply、model は Sonnet = §5.3 の `extension`)。
+2. apply: 「手順」の 3 と同じ手順 (task-prefix `verify-skill`)。
    指示書は承認した案。ハーネスと op-config.yaml は触らず、触ってよいものは `.claude/skills/verify/SKILL.md` と `.gitignore` の例外の行だけ。
 3. 「手順」の 4 の確認をする。
 4. PR: タイトルは `verify(skill): add verify SKILL.md`。

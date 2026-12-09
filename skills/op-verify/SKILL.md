@@ -1,6 +1,6 @@
 ---
 name: op-verify
-description: 実機検証ハーネスを導入・実行・育成するスキル。--init は stack (Web / Tauri) を診断し、テンプレートからハーネスと .claude/skills/verify/SKILL.md (どのセッションでも読まれる検証の手順) を expert に作らせ、op verify conformance が通るまで仕上げて PR。通常モードは対象 branch / PR でハーネスを起動し、verify-runner が実機で操作して証跡を残し、停止して結果を記録する。--grow は記録された gap と regression spec 昇格候補を人間が選び、expert がハーネスと verify SKILL.md へ還元して PR。--provision-windows は Windows 検証の環境の不足を見つけて準備を提案し、人間の承認後にスクリプトで行う。起票はしない。「op-verify」「実機検証」「ハーネス導入」「verify harness」「動作確認」等のキーワードで起動。
+description: 実機検証ハーネスを導入・実行・育成するスキル。--init は stack (Web / Tauri) を診断し、テンプレートからハーネスと .claude/skills/verify/SKILL.md (どのセッションでも読まれる検証の手順) を作り、op verify conformance が通るまで仕上げて PR。通常モードは対象 branch / PR でハーネスを起動し、verify-runner が実機で操作して証跡を残し、停止して結果を記録する。--grow は記録された gap と regression spec 昇格候補を人間が選び、ハーネスと verify SKILL.md へ還元して PR。--provision-windows は Windows 検証の環境の不足を見つけて準備を提案し、人間の承認後にスクリプトで行う。起票はしない。「op-verify」「実機検証」「ハーネス導入」「verify harness」「動作確認」等のキーワードで起動。
 ---
 
 # op-verify: 実機検証ハーネスの導入 / 実機検証 / 育成
@@ -9,7 +9,7 @@ description: 実機検証ハーネスを導入・実行・育成するスキル�
 ハーネスの契約は `~/.claude/skills/_shared/verify-harness.md` (対象 repo の `.claude/skills/verify/SKILL.md` は同 §8)、`op-config.yaml` での宣言は `~/.claude/skills/_shared/op-config-schema.md` §14 `verify_harness`。
 
 - Direct Mode 固定 (`~/.claude/skills/_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。spawn する worker には `op_managed` を渡す。
-- ハーネスとテストの変更は feature-expert が worktree で apply → PR する経路だけで行う。司令官はコードを編集しない。マージは人間 (op-merge 可)。
+- ハーネスとテストの変更は worktree のブランチで行い、PR にする。実装はこのセッションが expert-feature の方法論で行う (Agent に渡すかは `_shared/expert-spawn.md`「spawn するか」)。マージは人間 (op-merge 可)。
 - Issue は起票しない。gap (ハーネスが自動でやらず手作業で補った工程) は完了報告と PR の op-review-state に載せ、`--grow` で還元する。
   検証中に見つかった Critical / High 級の不具合は報告に載せ、`/op-skill:op-report` を案内する。
 - 他 skill との境界: op-adopt は未導入を診断して `--init` を案内するだけ。実機検証の段の手順の正本は
@@ -56,8 +56,8 @@ op run base-sha --base-ref "origin/$BASE_REF" | jq -r '.payload.base_sha'   # �
 
 ## `--init`: ハーネスの導入
 
-診断 → 導入計画の人間承認 → feature-expert が worktree で apply → 司令官が `op verify conformance` と verify SKILL.md を確かめる → PR。
-手順と spawn prompt は `references/init.md`「手順」。
+診断 → 導入計画の人間承認 → このセッションが worktree で実装 → `op verify conformance` と verify SKILL.md を確かめる → PR。
+手順は `references/init.md`「手順」。
 
 ### `--init`: verify SKILL.md だけを足す
 
@@ -74,7 +74,7 @@ checkout を決める → scenarios を組む → `references/runtime-verify-dis
 
 ## `--provision-windows`: Windows 検証の環境の準備
 
-手順は `references/provision-windows.md` が正本。worktree・PR・expert の spawn は使わず、司令官が検出 → 提案 → AskUserQuestion → スクリプト実行 → lease / release の確認を行う。
+手順は `references/provision-windows.md` が正本。worktree・PR・expert の spawn は使わず、このセッションが検出 → 提案 → AskUserQuestion → スクリプト実行 → lease / release の確認を行う。
 
 ## PR
 
@@ -86,7 +86,7 @@ EOF
 op pr create --base "<BASE_REF>" --head "<branch>" --title "<タイトル>" --body-file "<worktree_path>.pr-body.md"
 ```
 
-- 本文: stack とテンプレート、置き場所、`op verify conformance` の結果 (司令官が実行したもの)、verify SKILL.md の追加・変更、還元した候補 (`--grow`)、実行した検証 Level。
+- 本文: stack とテンプレート、置き場所、`op verify conformance` の結果、verify SKILL.md の追加・変更、還元した候補 (`--grow`)、実行した検証 Level。
 - `.claude/` のファイルも含めて worktree の commit を push する (公式の `/ship` は使わない)。
 - worktree は残す (`~/.claude/skills/_shared/worktree-ops.md`「cleanup タイミング」)。push か PR 作成に失敗したら `--failure` で隔離して報告する。
 

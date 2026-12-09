@@ -48,7 +48,7 @@ op-adopt は人間が承認した地図から、層の正本 (`kind: layer`) の
 
 段の定義と置き場所は `_schema.md`「段と置き場所」節に従う。
 
-1. feature-expert を read-only で spawn し、地図の案を作らせる。
+1. 地図の案を作る (read-only)。
    - 3 種類: 層 (`kind: layer`、ディレクトリ単位) / 業務領域 (`kind: domain`、共通の業務の決まりがある機能のまとまり) / 機能 (`kind: feature`)
    - 各行: kind、キー (英小文字・ハイフン)、`paths` glob (同じ kind の間で重複させない)、1 行の概要
    - 共有ファイル (複数の機能から使われるファイル) は層の paths にだけ入れる

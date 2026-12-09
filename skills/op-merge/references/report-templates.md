@@ -31,7 +31,7 @@
 - #230→#231 <タイトル> (積み重ね、merge) — close: #50, #51
 
 ### 解消したコンフリクト
-- #212: src/foo.rs — #210 の API 変更に合わせて呼び出し側を更新 (feature-expert、検証 pass、解消レビュー pass)
+- #212: src/foo.rs — #210 の API 変更に合わせて呼び出し側を更新 (検証 pass、/code-review で指摘なし)
 
 ### 保留した PR
 - #214: CI fail (test_y) → 修正して再実行

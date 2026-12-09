@@ -7,7 +7,7 @@ controller 側の検証は `apply-completion-verify.md`。
 
 | モード | 適用 |
 |--------|------|
-| apply Run Mode (controller 経由 または Direct apply) | 適用する (controller 経由は §2-A の commit 先行順序) |
+| apply Run Mode (controller 経由 または Direct apply) | 適用する (controller 経由は §2-A) |
 | scan / detect / review / post-check / gate 判定 / patrol 巡回 | 適用しない |
 
 非適用モードでは `code_review_invoked: false`、`code_review_skip_reason: "<mode名>, no apply performed"` を完了報告に記載する。
@@ -25,7 +25,7 @@ controller 側の検証は `apply-completion-verify.md`。
 ### code-review skill 名と effort-level
 
 - invoke 先は built-in の `Skill({skill: "code-review", args: "<effort> <target>"})`。read-only で使う (`--fix` / `--comment` を付けない)。
-  target は commit 前 (§2) なら付けない (working tree の差分を見る)、commit 後 (§2-A) なら自分の branch。
+  target は付けない (§2 は commit 前なので working tree の差分を見る)。
 - branch を target にすると default branch との差分が対象になる。base が default branch でないとき (積み重ね・
   default branch に無い `BASE_SHA`) は、自分の diff (`<base>...HEAD`) の外の指摘を外す。
 - findings の severity は `important` (merge 前に直すべき不具合。Critical / High より広い) / `nit` / `pre_existing` (diff の外の既存の不具合)。
@@ -40,22 +40,18 @@ verbatim で `code_review_skip_reason` に書く。呼ばずに「使えない�
 
 自己検証は best-effort であり、merge 可否は controller 側の独立レビュー (別 context の `/code-review`) と人の判断で決まる。
 
-## 2-A. commit 先行経路 (controller 経由)
+## 2-A. controller 経由
 
-controller 経由の apply-expert は commit を先に打ってから自己検証する。順序を §2 (自己検証 → commit) に戻さない。
+controller 経由の apply-expert は自己検証の code-review をしない。controller が差分全体に別 context の `/code-review` を 1 回回す。
 
 ```
 1. 実装完了
 2. Static 検証 pass 確認
 3. unit test pass 確認
 4. commit
-5. Skill(code-review) 自己検証 (effort は controller 由来の code_review_effort)。spawn prompt が「自己検証の code-review は省く」と言うとき
-   (controller が同じ差分に別 context の `/code-review` を回す。op-thread) は 5・6 を行わず、`code_review_invoked: false`、
-   `code_review_skip_reason: "controller runs /code-review"` と書く
-6. important が出た場合のみ: 自己修正 → 追加 commit → 自己検証を 1 回だけ再実行
-   (2 回目も important が残り、その中に severity-rubric.md の Critical / High に当たるものがあれば self_check_blocked: true で返す。
-   無ければ残りを code_review_result に書いて formal review に委ねる)
 ```
+
+完了報告は `code_review_invoked: false`、`code_review_skip_reason: "controller runs /code-review"`、`self_review_result: "skip"`、`self_check_blocked: false`。
 
 ## 3. 完了前チェックリスト
 
@@ -63,7 +59,7 @@ controller 経由の apply-expert は commit を先に打ってから自己検�
 
 ```
 - [ ] Static 検証 (project-profile.md のスタック別コマンド) を全て pass
-- [ ] code-review invoke 完了、code_review_result 取得済 (skip 時・§2-A で省いた時は code_review_skip_reason 確定済)
+- [ ] code-review invoke 完了、code_review_result 取得済 (§2-A・skip 時は code_review_skip_reason 確定済)
 - [ ] 実装・code-review・自己修正の変更をすべて commit 済 (自己修正は追加 commit)。code-review 完了 ≠ 実装完了
 - [ ] git status --porcelain が空 (untracked な新規ファイルも含む。未 commit 分は push されず失われ、
       controller の `op apply verify-commit` が UNCOMMITTED_CHANGES で block する)

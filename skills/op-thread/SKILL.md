@@ -5,7 +5,7 @@ description: Issue 番号から、実装 → 検証 → /code-review → draft P
 
 # op-thread: Issue から PR のマージまでを 1 つのセッションで進める
 
-このセッションは実装側として動く (CLAUDE.md 不変則 1 の司令官ではない)。手順は Step 0〜7。決まりは references に分けてあり、その Step で要るときだけ読む。
+このセッションが実装する。手順は Step 0〜7。決まりは references に分けてあり、その Step で要るときだけ読む。
 
 ## 不変則
 

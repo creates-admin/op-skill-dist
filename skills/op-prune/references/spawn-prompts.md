@@ -2,7 +2,7 @@
 
 ## 検出
 
-フェーズ1。`spawn-prompt-common.md` §1〜§5 (§2 は exploration-only) に続けて渡す。
+フェーズ1。判断基準と返す形。Agent に渡すときは `spawn-prompt-common.md` §1〜§5 (§2 は exploration-only) に続けて渡す。
 
 ```
 対象区画: <area path>
@@ -48,17 +48,10 @@
 
 ## apply
 
-フェーズ3。`spawn-prompt-common.md` §1〜§5 (§2 は apply、フェーズ名 = prune-apply) に続けて渡す。
+フェーズ3。このセッションが守ること。
 
-```
-作業ディレクトリ: <worktree_path> (branch <branch>、base <BASE_SHA>)。push はしない。
-指示書: 下の承認済み items が Issue 指示書に当たる。触ってよいファイル = items の file、変更は items の action と recommendation に閉じる。
-完了報告は expert-report-schemas.md「修正完了報告 schema」(issue: null / cluster_id: "<area>")。
-comments: finding_type: immediate_refactor / execution_mode: direct_apply / direct_apply_safe: true。
-          refactor-expert「Mechanical Refactor Guard」を守る。diff はコメント行と空行だけ。
-tests:    本体コードは commit しない。strengthen / add は対象コードに一時的に故障を入れ (add は fix commit の逆適用でよい) テストが落ちることを確かめ、
-          戻してから `git diff --quiet -- <本体パス>` で戻ったことを確認する。注入できないものは verification_not_run に書く。
-          merge は前後でケース数が同じことを確認する。quarantine / delete の削除根拠は expert-test の削除根拠テンプレで完了報告に含める。
-承認済み items:
-<items の JSON>
-```
+- 承認済み items が指示書に当たる。触ってよいファイルは items の file、変更は items の action と recommendation に閉じる。push は PR の手順で行う。
+- comments: expert-refactor「Mechanical Refactor Guard」を守る。diff はコメント行と空行だけ。
+- tests: 本体コードはコミットしない。strengthen / add は対象コードに一時的に故障を入れ (add は fix commit の逆適用でよい) テストが落ちることを確かめ、
+  戻してから `git diff --quiet -- <本体パス>` で戻ったことを確認する。注入できないものは PR 本文に書く。
+  merge は前後でケース数が同じことを確認する。quarantine / delete の削除根拠は expert-test の削除根拠テンプレで PR 本文に書く。

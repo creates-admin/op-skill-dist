@@ -7,7 +7,7 @@ exploration-only spawn (investigation / post-check / review) は対象外 (`comm
 
 | caller | 実行主体 | base 指定 |
 |--------|---------|-----------|
-| apply を spawn した skill (op-prune / op-verify `--init` 等) | controller がインライン実行 | `--base-ref "${BASE_REF}"` か `--base-sha` |
+| apply を Agent に渡した skill (op-thread・op-merge の並列の apply 等) | controller がインライン実行 | `--base-ref "${BASE_REF}"` か `--base-sha` |
 
 ## 2. 手順 (PR open / push の前に実行)
 
