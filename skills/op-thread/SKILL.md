@@ -41,7 +41,7 @@ description: Issue 番号から、実装 → 検証 → /code-review → draft P
 ## Step 2. 実装
 
 - ブランチ: 実行環境が決めたブランチがあればそれ、無ければ `auto/issue-<N>`。base は default branch の最新 (積み重ねは下の段の head ブランチ)。
-- 実装は自分で行う。Issue の `op-run-expert` の expert の方法論は Skill `op-skill:expert-<名前>` で読み込んで従う (`<名前>` は expert 名から `-expert` を外したもの。`designer-expert` だけは `expert-design`)。skill の手順にある自己検証の code-review は行わない (Step 4 で回す)。
+- 実装は自分で行う。Issue の `op-run-expert` の expert の方法論は Skill `op-skill:expert-<名前>` で読み込んで従う (`<名前>` は expert 名から `-expert` を外したもの。`designer-expert` だけは `expert-design`。plugin が無い環境では repo の `skills/expert-<名前>/SKILL.md` を読む)。skill の手順にある自己検証の code-review は行わない (Step 4 で回す)。
 - Agent に渡すのは、同じ波で互いに重ならない大きな作業を並べるとき (`references/parallel.md`) だけ。数回の読み書きで済む作業と確かめ直しは渡さない (Step 4 の代わりのレビューは別)。
   渡し方は `_shared/expert-spawn.md`「パターン2: apply 用」で、Issue 本文・読むべき正本のパス・「自己検証の code-review は省く (セッションが Step 4 で `/code-review` を回す)」を添える。
   Agent は自分の worktree のブランチにコミットするまで。終わったら PR のブランチに `git merge --no-edit <Agent のブランチ>` で取り込み、報告の中身をやり直さずに使う。
@@ -70,7 +70,8 @@ description: Issue 番号から、実装 → 検証 → /code-review → draft P
 1. まだコミットしていない変更があればコミットする。形は `_shared/commit-convention.md` で、自分が変えたファイルだけを名前で add する。
 2. push していないコミットがあれば (`git status -sb` に ahead と出る) `git push -u origin <branch>`。
 3. draft PR を REST で作る (`references/github-rest.md`「PR を作る」)。
-   本文は `_shared/pr-templates.md`「op-run: PR open テンプレ」で、`Fixes #<N>` を入れる。
+   本文は `_shared/pr-templates.md`「op-thread: PR テンプレ」で、`Fixes #<N>` を入れる。
+   作ったら `gh api -X POST 'repos/{owner}/{repo}/issues/<PR>/labels' -f 'labels[]=auto-fix'` (repo に無いラベルなら飛ばす)。
 4. repo の決まりで人が決めること (plugin の version を上げて配る等) は、やらずに PR 本文に書いて指示を待つ。
 5. 積み重ねは stack を作る (`references/stack.md`)。
 

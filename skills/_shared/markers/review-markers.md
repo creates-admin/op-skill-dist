@@ -1,13 +1,13 @@
 # Review Markers
 
 review lifecycle の唯一の記録は PR body の review state 文書。コメントは人間向けの自然文だけで、機械は読まない。
-review-expert の返却 payload は `op help payload review-finding`。
+review の finding の型は `op help payload review-finding`。
 
 ## `<!-- op-review-state -->` body block
 
 ### 位置
 
-PR body の末尾 (`pr-templates.md` の PR 本文 footer の後) に、marker 行 + ` ```json ` fence で置く。
+PR body の末尾 (`pr-templates.md` の PR 本文の後) に、marker 行 + ` ```json ` fence で置く。
 block が無い PR への初回 push は空 state から作る。手編集しない。
 
 ````markdown
@@ -107,4 +107,4 @@ runtime verify (op-verify `--pr`) の結果は `post_checks["verify-runner"]` �
 
 ### finding
 
-field の必須性・null 許可範囲は `op help payload review-finding`。`recommended_fix_expert` は提案であり、最終 apply 担当は op-run の解決ロジックが決める。
+field の必須性・null 許可範囲は `op help payload review-finding`。`recommended_fix_expert` は提案であり、最終 apply 担当は apply するセッションが決める。

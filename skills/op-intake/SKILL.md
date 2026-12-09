@@ -8,7 +8,7 @@ effort: high
 
 下書きを作り、一覧で人に確認してもらい、承認後に 1 件ずつ直列に起票する。
 
-- Direct Mode 固定 (`_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。`--auto` は持たない。
+- `--auto` は持たない。
 - 起票前ゲートの芯は `_shared/filing-gate.md`。本文の形は `_shared/issue-templates.md`、marker は `_shared/markers/labels-and-markers.md`、fingerprint と dedup は `_shared/dedup-policy.md`。
 - 起票した Issue の実装はしない。実装の振り分けは手順 6 で渡す。
 

@@ -29,7 +29,7 @@ controller への要約テキストは 1 行。詳細は JSON に入れる。パ
   "probe": { "exit": 0, "output_path": "/abs/.../probe.json" },
   "gaps": [{ "step": "手作業が要った工程", "manual_workaround": "やったこと", "suggestion": "ハーネスに足すと良いこと" }],
   "assumptions": [],
-  "needs_human_decision": { "required": true, "...": "schema は invocation-mode.md" }
+  "needs_human_decision": { "required": true, "...": "schema は worker-contract.md" }
 }
 ```
 
@@ -44,7 +44,7 @@ controller への要約テキストは 1 行。詳細は JSON に入れる。パ
 | `repro_steps` | `fail` のシナリオ |
 | `probe` | start が成功した時 (`all_means_failed` では必須) |
 | `assumptions` | 常時 (無ければ空配列)。SKILL.md 2.2 で stop を判断した時は同節の前提を含める |
-| `needs_human_decision` | 判断不能時 (正規スキーマは `~/.claude/skills/_shared/invocation-mode.md`) |
+| `needs_human_decision` | 判断不能時 (正規スキーマは `~/.claude/skills/_shared/worker-contract.md`「`needs_human_decision`」) |
 
 `result` は実行したシナリオだけで決める。全シナリオが pass なら `pass`、1 本でも fail なら `fail`。
 実行できたシナリオが 0 本で、検証しなかった範囲がすべて `requires_runtime` に載っているときは `skipped` (`skip_reason: requires_runtime`)。

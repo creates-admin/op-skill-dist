@@ -1,6 +1,6 @@
 # デザインモック (/design Artifact)
 
-UI の見た目は文章で指示せず、`/design` Artifact のモックで人間と合意する。op-component (部品単体) / op-plan・op-architect
+UI の見た目は文章で指示せず、`/design` Artifact のモックで人間と合意する。Issue に Design Plan を書かない。op-component (部品単体) / op-plan・op-architect
 (画面) / op-explore が使う。見た目の正本は repo のカタログ (`design-system.md`)。Design System の同期はしない。
 画面のモックは登録済みの部品で組み、表現できないものは部品 issue (`design-system.md`「部品 issue」) に回す。
 

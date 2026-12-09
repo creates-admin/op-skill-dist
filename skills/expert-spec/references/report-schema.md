@@ -33,7 +33,7 @@ controller への要約テキストは短く、詳細は JSON に入れる。
   "cross_feature_link_candidates": [
     { "from_feature": "<feature>", "to_feature": "<依存先 feature>", "evidence": "file + symbol", "provenance": "code | ?" }
   ],
-  "needs_human_decision": { "required": true, "decision_type": "spec | behavior", "...": "schema は invocation-mode.md" },
+  "needs_human_decision": { "required": true, "decision_type": "spec | behavior", "...": "schema は worker-contract.md" },
   "assumptions": ["確認できなかった項目の推定"]
 }
 ```
@@ -48,5 +48,5 @@ controller への要約テキストは短く、詳細は JSON に入れる。
 | `proposed_spec_update[]` | 更新候補がある時 | 書き先 (正本と節) ごとに 1 要素。候補にすぎない。確定は controller + human。書き先の正本が無ければ `target_feature: null` と `needs_lazy_build: true`。判定手順の答えが「書かない (D・E・F)」の決まりは要素にしない。答えが constitution の決まりは要素にせず `needs_human_decision` で返す |
 | `trim_plan[]` | mode: trim / consolidate の時 / op-spec-patrol の audit で指示された時 | SKILL.md 6 章。`pointer_needed` は consolidate の時だけ |
 | `cross_feature_link_candidates[]` | 他 feature への依存に気づいた時 (任意) | 候補提示まで。`[[]]` を張るかは controller + human |
-| `needs_human_decision` | 判断不能時 | 正規スキーマは `~/.claude/skills/_shared/invocation-mode.md`。options は「正本を code に合わせる」/「code を正本に合わせる (derived issue 発行)」が基本 |
+| `needs_human_decision` | 判断不能時 | 正規スキーマは `~/.claude/skills/_shared/worker-contract.md`「`needs_human_decision`」。options は「正本を code に合わせる」/「code を正本に合わせる (derived issue 発行)」が基本 |
 | `assumptions[]` | 推定がある時 | |

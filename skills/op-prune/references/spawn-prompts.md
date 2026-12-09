@@ -2,7 +2,7 @@
 
 ## 検出
 
-フェーズ1。判断基準と返す形。Agent に渡すときは `spawn-prompt-common.md` §1〜§5 (§2 は exploration-only) に続けて渡す。
+フェーズ1。判断基準と返す形。Agent に渡すときは `spawn-prompt-common.md` のブロックに続けて渡す。
 
 ```
 対象区画: <area path>

@@ -170,7 +170,7 @@ lease が exit 2 (エラー) で終わった段も holder ファイルを書き�
 
 ```
 invocation_mode: op_managed
-【共通宣言】~/.claude/skills/_shared/spawn-prompt-common.md §1〜§4 を含める (§2 は exploration-only variant)。
+【共通ブロック】~/.claude/skills/_shared/spawn-prompt-common.md のブロックを冒頭に入れる。
 作業対象のパスが決まったら、対応する .claude/rules/<feature>.md を Read ツールで開いてから着手すること (cat / grep では正本が読み込まれない)。
 あなたは verify-runner です。手順と返却スキーマは expert-verify skill に従う。
 

@@ -10,7 +10,7 @@ op-scan / op-patrol は Critical / High だけを起票するので、この種�
 
 - 判断基準: コメントは `~/.claude/skills/_shared/project-profile.md`「コメント作法」、テストは「このテストが落ちたとき防げる実バグを 1 文で言えるか」。
 - Issue は起票しない。検出中に見つけた Critical / High 級の問題や `delegated_test_issue_request` は報告に載せ、`/op-skill:op-report` を案内する。
-- マージは人間 (op-merge 可)。Direct Mode 固定 (`~/.claude/skills/_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。
+- マージは人間 (op-merge 可)。
 
 ## 起動
 
@@ -47,7 +47,7 @@ CLAUDE.md の規約 (例: 全関数に概要ヘッダ) が求めるコメント�
 
 区画を読んで候補を出す。判断基準と返す形は `references/spawn-prompts.md`「検出」。方法論は Skill で読み込む (`--comments` は `op-skill:expert-refactor`、`--tests` は `op-skill:expert-test`)。
 区画に対応する `.claude/rules/<feature>.md` があれば先に Read する。区画が複数あって大きいときだけ、区画ごとに Agent に渡してよい
-(`subagent_type` は `--comments` が `op-skill:refactor-expert`、`--tests` が `op-skill:test-expert`。exploration-only、spawn prompt は `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 と同「検出」の本文)。
+(`subagent_type` は `--comments` が `op-skill:refactor-expert`、`--tests` が `op-skill:test-expert`。exploration-only、spawn prompt は `~/.claude/skills/_shared/spawn-prompt-common.md` のブロックと同「検出」の本文)。
 
 | モード | action |
 |---|---|

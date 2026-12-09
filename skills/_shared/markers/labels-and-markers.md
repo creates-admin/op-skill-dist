@@ -12,11 +12,11 @@ OP が GitHub Issue / PR に埋める hidden marker (`<!-- op-* -->`) と label 
 ## must-read
 
 1. marker は下表の 11 種だけ書く。それ以外の `op-*` marker を新規に書かない。人間向けの情報は本文の自然文で書く。
-2. domain は `op-fingerprint` の第 1 segment。domain 専用 marker は無い (`op run expert-resolve` も fingerprint から推定する)。
+2. fingerprint は `op core fingerprint*` で生成する (手書きしない、`dedup-policy.md`)。domain は `op-fingerprint` の第 1 segment。domain 専用 marker は無い (`op run expert-resolve` も fingerprint から推定する)。
 3. `op-run-expert` / `op-post-check-expert` は routing metadata (`runtime-contract.md` §9)。`review-expert` / `release-expert` は post-check expert にしない。
 4. review / post-check 結果の唯一の記録は `op-review-state` (`op review state push`)。
    レビュー結果コメントは自然文のみ。
-5. state 文書 (`op-claim` / `op-review-state` / `op-patrol-ledger-state` / `op-spec-patrol-*`) は op CLI だけが書く。手編集しない。
+5. state 文書 (`op-claim` / `op-review-state` / `op-patrol-ledger-state` / `op-spec-patrol-*`) は手編集しない。書くのは op CLI だけ (`op-claim` は今は書くコマンドが無い)。
 6. 起票・投稿前に `op core marker-lint --body - --source-hint <kind> --strict` を通す (`expert-spawn.md`「Marker Publish Validate」)。
    表にない marker は lint で素通りする。
 
@@ -107,15 +107,15 @@ routing label は完全形 `pro-<expert>-expert` を使う。
 | 分類 | label | 付与主体 | 意味 |
 |---|---|---|---|
 | PR review | `pro-reviewed` | `op pr label-transition --target review --result approve` | current head に対する global review approve。人間がマージ判断する際の参考シグナル |
-| PR review | `pro-review-needs-fix` | op-run | review で修正必要 (Review Fix Loop 対象) |
-| PR review | `pro-review-fix-in-progress` | op-run (`op pr label-transition`) | Review Fix の apply 中 |
-| PR review | `pro-review-stale` | op-run (`op pr label-transition`) | review 後に head が進んだ (再 review 待ち) |
-| PR review | `pro-review-blocked` | op-run | 自動継続不能 (loop 上限 / scope 外 / 人間判断) |
-| routing | `pro-{debug,refactor,feature,optimize,test,designer,ux-ui-audit,security}-expert` | 起票 skill / op-run | apply / post-check 担当 expert (routing only) |
+| PR review | `pro-review-needs-fix` | `op pr label-transition` | review で修正必要 |
+| PR review | `pro-review-fix-in-progress` | `op pr label-transition` | Review Fix の apply 中 |
+| PR review | `pro-review-stale` | `op pr label-transition` | review 後に head が進んだ (再 review 待ち) |
+| PR review | `pro-review-blocked` | `op pr label-transition` | 自動継続不能 (上限 / scope 外 / 人間判断) |
+| routing | `pro-{debug,refactor,feature,optimize,test,designer,ux-ui-audit,security}-expert` | 起票 skill | apply / post-check 担当 expert (routing only) |
 | routing | `pro-env-expert` | 起票 skill | env-expert (planned) 向け。apply は active expert に fallback |
 | routing | `module:*` / `area:*` | 起票 skill / op-patrol | モジュール・巡回区画 (clustering hint) |
 | 起票元 | `auto-report` | op-scan / op-patrol / op-plan / op-architect / op-report | OP が起票した Issue |
-| 起票元 | `auto-fix` | op-run | OP が作成した PR |
+| 起票元 | `auto-fix` | op-thread | OP が作成した PR (op-cleanup が古い PR を探すのに使う) |
 | 起票元 | `op-architect` / `milestone:initial` | op-architect | op-architect 由来の Issue / 初期マイルストーン |
 | 起票元 | `patrol` | op-patrol | op-patrol が起票した finding Issue (auto-report と併用) |
 | 起票元 | `batch` | op-scan / op-patrol | bulk_group を 1 Issue 化したバッチ Issue |
@@ -123,19 +123,19 @@ routing label は完全形 `pro-<expert>-expert` を使う。
 | 起票元 | `derived-from-pr` | op-scan `--from-merged-pr` | merged PR の残存リスクから派生した Issue |
 | severity | `severity:{critical,high,medium,low,n/a}` | 起票 skill / 人間 | 深刻度 (`severity-rubric.md`) |
 | refactor | `op:architecture-debt` / `op:staged-refactor` | refactor-expert / op-scan | debt 追跡対象 / 1 PR 1 stage の段階 refactor |
-| refactor | `op:blocking-finding` | refactor-expert (`blocking: true`) | 既存 debt を悪化させた finding。op-run が最優先・単独 cluster で実行 |
-| state | `op-state` / `do-not-close` | op-patrol / op-spec-patrol / op-run | state を持つ永続 Issue (Ledger 等)。close しない・claim しない |
+| refactor | `op:blocking-finding` | refactor-expert (`blocking: true`) | 既存 debt を悪化させた finding。最優先で単独の PR にする |
+| state | `op-state` / `do-not-close` | op-patrol / op-spec-patrol | state を持つ永続 Issue (Ledger 等)。close しない・claim しない |
 | state | `op-patrol` | op-patrol | Patrol Ledger Issue の識別 |
 | state | `op-spec-patrol` | op-spec-patrol | Spec Patrol Ledger Issue の識別 |
 | state | `op:in-progress` | (付けるコマンドは無い) | Issue を占有中 (`op-claim` と対) |
-| post-check | `pro-ux-ui-audit-needs-fix` / `pro-security-needs-fix` | op-run | post-check BLOCK (apply 担当が再修正) |
-| post-check | `pro-ux-ui-audit-skipped` / `pro-security-post-check-skipped` | op-run | post-check spawn 失敗で未実施 |
-| 人間判断 | `needs:human-decision` | 起票 skill / expert | 人間判断が必要。op-run は apply しない (manual_review_bucket) |
+| post-check | `pro-ux-ui-audit-needs-fix` / `pro-security-needs-fix` | `op pr label-transition` | post-check BLOCK (apply 担当が再修正) |
+| post-check | `pro-ux-ui-audit-skipped` / `pro-security-post-check-skipped` | `op pr label-transition` | post-check spawn 失敗で未実施 |
+| 人間判断 | `needs:human-decision` | 起票 skill / expert | 人間判断が必要。判断が出るまで apply しない |
 | 人間判断 | `needs:human-decision-followup` | 起票 skill / expert | 判断は後でよく `safe_first_step` のみ apply 可 |
 | 人間判断 | `needs:boundary-decision` / `needs:spec-decision` | op-scan / refactor-expert / spec-expert | 責務境界 / 仕様の合意待ち (spec-decision は apply 不可) |
 | 人間判断 | `needs:triage` | op-patrol | トリアージ待ち (`seen_count >= 3` の debt 等) |
-| 人間判断 | `needs-clarification` / `requires-normalization` | op-run | 指示書不足で投げ返し / `--auto` で partial 判定 |
-| review | `needs-specialist-review` | review-expert / op-run | specialist expert の判断待ち PR |
+| 人間判断 | `needs-clarification` / `requires-normalization` | (付けるコマンドは無い) | 指示書不足で投げ返し / `--auto` で partial 判定 |
+| review | `needs-specialist-review` | (付けるコマンドは無い) | specialist expert の判断待ち PR |
 
 deprecated (新規付与禁止、既存から削除しない): `pro-review-expert` / `pro-ux-audit` / `pro-ui-refactor` /
 `pro-ux-ui-audit` / `pro-designer` / `pro-debug` / `pro-feature` / `pro-refactor` / `pro-pull-requester` /

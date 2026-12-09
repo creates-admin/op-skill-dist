@@ -42,7 +42,7 @@ security の深掘りは security-expert。他 expert が書いた実装に手�
 ### test-expert への委譲要求
 
 happy path 以外のテスト (異常系・境界値) が必要なら、完了報告の `delegated_test_issue_request[]` (`{title, files, reason}`、
-`~/.claude/skills/_shared/expert-report-schemas.md`「修正完了報告 schema」) に 1 main Issue につき最大 2 件まで入れる。
+`~/.claude/skills/_shared/agent-apply.md`「完了報告」) に 1 main Issue につき最大 2 件まで入れる。
 scope は「happy path 以外」に限定し、feature-expert 自身はそれを実装しない。起票は controller が filing-gate を通して行う。
 
 ---

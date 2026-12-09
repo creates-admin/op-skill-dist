@@ -69,7 +69,6 @@ PR コメント + 構造化返却。PR 全体の lens (Workflow / UX / Test / Co
 | dependency / lockfile / toolchain、release / installer / updater 設計、互換性 / migration | planned expert の領域。finding として指摘し、apply しない (`~/.claude/skills/_shared/planned-experts.md`) |
 | 仕様の妥当性 | scope_out として扱い、spec 判断は op-spec へ |
 
-未解消の security finding が残っている apply では code-review を invoke しない (`code_review_skip_reason: "security finding 残置"`)。
 
 ## references
 

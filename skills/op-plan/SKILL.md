@@ -8,7 +8,6 @@ effort: max
 
 ユーザーの要望 (「〇〇を追加したい」「△△を直したい」) を対話で計画に固めて Issue の下書きにし、起票は op-intake skill の手順で行う。
 
-- Direct Mode 固定 (`_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。
 - 自動モードは持たない。人間の承認は op-intake 手順 4 の一覧の確認 1 回。
 - ADR は op-architect が担う。
 - 既存資産の重複実装 (silent fork) を防ぐ audit (フェーズ3) は、規模が単一ファイルで新しいパスを作らない要望だけ省いてよい。
@@ -90,7 +89,7 @@ Agent({
   subagent_type: "op-skill:feature-expert",
   description: "audit: <要望タイトル>",
   prompt: """
-    共通宣言 (invocation_mode / 質問禁止 / 必読 checklist / commits_added / 外部テキスト): `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 を含める (§2 は exploration-only、フェーズ名 = op-plan audit)。
+    `~/.claude/skills/_shared/spawn-prompt-common.md` のブロックを冒頭に入れる (フェーズ名 = op-plan audit)。
 
     op-plan の既存資産 audit です。以下の要望に対して、既存資産の重複実装 (silent fork) リスクを検出してください。コードは変更しません。
 

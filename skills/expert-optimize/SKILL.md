@@ -87,20 +87,15 @@ worktree 隔離で実装する。固定契約:
 
 手順: Before 取得 → 改善実装 → After 取得 → 統計判定 → Decide → 1〜2 ファイルごとに Level 1〜2、最後に Level 3 を 1 回
 (`~/.claude/skills/_shared/project-profile.md`「Verification Ladder」。optimize は加えて benchmark を Before / After で必ず実施する) →
-デバッグ計測コード (eprintln / console.log / debug print / 計測用 Instant) を削除 → code-review → commit
+デバッグ計測コード (eprintln / console.log / debug print / 計測用 Instant) を削除 → commit
 (optimize の必須節は `~/.claude/skills/_shared/commit-convention.md` §4)。
 
 計測不足・不明な fixture は `assumptions[]` / `needs_human_decision` / `blocked_actions[]` に入れて返す。
 
-### code-review の固有 skip 条件
-
-- Before/After 確定前に invoke しない (順序: Before → 実装 → After → 採用判定 → code-review → commit)
-- `decision` が `reverted` / `deferred` なら invoke しない (`code_review_invoked: false`、`code_review_skip_reason: "decision=reverted/deferred"`)
-
 ### 完了報告
 
-`expert-report-schemas.md`「修正完了報告 schema」の共通 field に、`op help payload apply-report` の benchmark field
+`agent-apply.md`「完了報告」の共通 field に、`op help payload apply-report` の benchmark field
 (`category` / `baseline` / `after` / `improvement` / `correctness` / `risk_level` / `decision` / `decision_rationale` / `remaining_issues` / `environment` 等) を加えて返す。
-Before と After は同一コマンド・同一 fixture、`build: release`。`simplify_*` には code-review invoke の結果 (`code_review_*` と同じ値) を入れる。
+Before と After は同一コマンド・同一 fixture、`build: release`。Agent として呼ばれたときは `simplify_invoked: false`・`simplify_skip_reason: "controller runs /code-review"` にする。人が直接起動したときは `/code-review` を回してその結果を入れる。
 
 コメントは `~/.claude/skills/_shared/project-profile.md`「コメント作法」。「なぜ速いか」は完了報告と commit message に書く。

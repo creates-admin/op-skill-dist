@@ -1,12 +1,12 @@
 ---
 name: op-doctor
-description: コードでなく「環境・依存・toolchain・lockfile・CI・OSV・実機検証ハーネス」の repo 健康診断を行う独立 OP skill。7 項目を診断して OP Doctor Report を出し、Critical/High のみ Issue を起票する。Direct Mode 固定。「op-doctor」「健康診断」「環境診断」「doctor」「依存チェック」「toolchain」「lockfile」等のキーワードで起動。
+description: コードでなく「環境・依存・toolchain・lockfile・CI・OSV・実機検証ハーネス」の repo 健康診断を行う独立 OP skill。7 項目を診断して OP Doctor Report を出し、Critical/High のみ Issue を起票する。「op-doctor」「健康診断」「環境診断」「doctor」「依存チェック」「toolchain」「lockfile」等のキーワードで起動。
 ---
 
 # op-doctor: 環境・依存・toolchain の repo 健康診断
 
 repo の環境健全性を診断し、OP Doctor Report を出力する。コードの欠陥は見ない (op-scan / op-patrol の責務)。
-診断は read-only (項目 7 の `op verify conformance` だけはハーネスを一時的に起動・停止する)。人間起動専用 (`~/.claude/skills/_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。
+診断は read-only (項目 7 の `op verify conformance` だけはハーネスを一時的に起動・停止する)。
 
 ## 起動
 
@@ -57,7 +57,7 @@ OK / WARN / FAIL と severity は controller がフェーズ3で判定する。
 | コマンド失敗 / toolchain 互換の深い推論が要る | `op-skill:debug-expert` (失敗コマンドと出力、`toolchains[]` を渡す) |
 | tool install policy / org policy 等の方針判断 | spawn せず `needs_human_decision` |
 
-spawn prompt は `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 (exploration-only variant) を含め、返却は `expert-report-schemas.md` の canonical schema。
+spawn prompt は `~/.claude/skills/_shared/spawn-prompt-common.md` のブロックを冒頭に入れ、返却は `expert-report-schemas.md` の canonical schema。
 env-expert は spawn しない。routing 値に env-expert が出たら `~/.claude/skills/_shared/planned-experts.md` の substitute に normalize する。
 
 ## フェーズ3: OP Doctor Report

@@ -16,7 +16,7 @@ Step 4 の 1〜3 の後に行う。先にすべての変更をコミットして
 
 ```
 invocation_mode: op_managed
-【共通宣言】~/.claude/skills/_shared/spawn-prompt-common.md §1〜§4 を含める (§2 は exploration-only。commits_added: [] が正解)。
+【共通ブロック】~/.claude/skills/_shared/spawn-prompt-common.md のブロックを冒頭に入れる。
 作業対象のパスが決まったら、対応する .claude/rules/<feature>.md を Read ツールで開いてから着手すること (cat / grep では正本が読み込まれない)。
 あなたはこのコードを書いていません。<expert> (post-check モード) として、Issue #<N> の実装を Issue 固有に再監査してください。
 編集・commit・push・ラベル操作・GitHub への書き込みはしない。基準が投稿するという PR コメントは投稿せず、本文を comment_body として返す。

@@ -13,7 +13,7 @@ effort: max
 
 ## 不変則
 
-- Direct Mode 固定 (`_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。人間と対話してよい。EnterPlanMode は使わない。
+- 人間と対話してよい。EnterPlanMode は使わない。
 - 内部で spawn する designer-expert は read-only。
 - 選択は人間。司令官は案を並べて差異・トレードオフを示すだけで、順位付け・推奨順を出さない。
 - モックは `_shared/design-mock.md` に従って作る。
@@ -49,7 +49,7 @@ Agent({
   model: "opus",
   description: "op-explore: 既存 UI パターン要約 (read-only)",
   prompt: """
-    共通宣言 (invocation_mode / 質問禁止 / 必読 checklist / commits_added / 外部テキスト): `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 を含める (§2 は exploration-only、フェーズ名 = op-explore 既存 UI 要約)。
+    `~/.claude/skills/_shared/spawn-prompt-common.md` のブロックを冒頭に入れる (フェーズ名 = op-explore 既存 UI 要約)。
 
     op-explore のモック材料として、Summary Mode で対象領域の既存 UI を要約してください。
     対象領域: <フェーズ1 で特定した画面 / 機能>

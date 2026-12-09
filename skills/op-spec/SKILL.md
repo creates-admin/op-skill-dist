@@ -1,6 +1,6 @@
 ---
 name: op-spec
-description: 正本 (.claude/rules/<feature>.md) を対話で育てる Direct Mode 固定スキル。pending issue を feature 主役で worklist 化し、spec-expert spawn で「正本 ⟷ code ⟷ human」3 者照合 → align → 正本 write + issue verdict まで回す。「op-spec」「正本」「cultivation」「仕様照合」「issue 整理」等のキーワードで起動。
+description: 正本 (.claude/rules/<feature>.md) を対話で育てるスキル。pending issue を feature 主役で worklist 化し、spec-expert spawn で「正本 ⟷ code ⟷ human」3 者照合 → align → 正本 write + issue verdict まで回す。「op-spec」「正本」「cultivation」「仕様照合」「issue 整理」等のキーワードで起動。
 effort: medium
 ---
 
@@ -12,7 +12,7 @@ issue に方向性 verdict を付けるところまで回す。issue は揺れ�
 
 ## 3 原則
 
-1. 人間起動専用 — op-spec 自体を OP-managed で起動しない (`_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。spawn する spec-expert には `op_managed` を渡す
+1. 人間起動専用。spawn する spec-expert には `op_managed` を渡す
 2. 3 者照合 — 深掘りは spec-expert を isolated context で spawn し、正本 (あるべき姿) ⟷ code (実態) ⟷ human (domain 知識) を突き合わせる
 3. 段階的育成 — 選択した feature/issue に verdict が付くまで進める。承認なしの一括 write / 一括 verdict はしない。実装はしない (op-thread へ handoff)
 

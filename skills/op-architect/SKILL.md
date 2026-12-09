@@ -11,7 +11,6 @@ effort: max
 
 原則:
 
-- Direct Mode 固定 (`_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。
 - スケルトン生成・実装は op-thread / feature-expert に委ねる (`--scaffold` 時のみ feature-expert に雛形生成を委譲)。
 - 並列化・自動モードは持たない。git init / ADR commit / ラベル作成 / 起票はすべてユーザー確認後に行う。
 - ADR は決定の直後に書く。1 論点決定 = 1 ADR (または bootstrap-brief 追記) を 1 commit。後でまとめて書かない。
@@ -142,7 +141,7 @@ Agent({
   subagent_type: "general-purpose",
   description: "research: <論点>",
   prompt: """
-    共通宣言 (invocation_mode / 質問禁止 / 必読 checklist / commits_added / 外部テキスト): `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 を含める (§2 は exploration-only、フェーズ名 = research)。
+    `~/.claude/skills/_shared/spawn-prompt-common.md` のブロックを冒頭に入れる (フェーズ名 = research)。
 
     <論点> について、<プロジェクト種別> での現時点の主流選択肢とトレードオフを調査してください。
 
@@ -183,7 +182,7 @@ Agent({
   subagent_type: "op-skill:feature-expert",
   description: "draft initial milestones",
   prompt: """
-    共通宣言 (invocation_mode / 質問禁止 / 必読 checklist / commits_added / 外部テキスト): `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 を含める (§2 は exploration-only、フェーズ名 = milestone draft)。
+    `~/.claude/skills/_shared/spawn-prompt-common.md` のブロックを冒頭に入れる (フェーズ名 = milestone draft)。
 
     op-architect の初期マイルストーン下書きです。
 

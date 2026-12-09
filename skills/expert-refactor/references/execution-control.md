@@ -29,7 +29,7 @@ domain=refactor の Issue 本文に、`_shared/issue-templates.md` の「既知�
   - last_seen_at: <YYYY-MM-DD>
   - seen_count: <整数>
   - risk_trend: <stable | worsening | spreading>
-- needs_human_decision: <`required: true` の場合のみ `_shared/invocation-mode.md` の schema で block 全体を埋める。不要なら省略>
+- needs_human_decision: <`required: true` の場合のみ `_shared/worker-contract.md`「`needs_human_decision`」の schema で block 全体を埋める。不要なら省略>
 - human_decision_points:
   - <判断が必要な決定点 1>
 ```

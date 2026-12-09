@@ -65,7 +65,7 @@ delete_candidate は 3 段階モデルに従う。
 | medium | grep + Read で妥当だが coverage や blame は未確認 |
 | low | grep のみ、または仕様意図が不明 (finding にしない) |
 
-次は severity に関係なく `needs_human_decision.required: true` にする (schema は `~/.claude/skills/_shared/invocation-mode.md`):
+次は severity に関係なく `needs_human_decision.required: true` にする (schema は `~/.claude/skills/_shared/worker-contract.md`「`needs_human_decision`」):
 
 - 追加意図が復元できない古いテスト
 - 仕様か偶然か判断できない挙動

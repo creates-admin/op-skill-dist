@@ -1,11 +1,11 @@
 ---
 name: op-rules
-description: canonical spec (`.claude/rules/`) の人間向け派生 HTML ビューアを起動する独立 Direct Mode skill。`op rules render` でスナップショット HTML を生成して `file://` で開くか、`op rules serve` でローカル HTTP サーバ (常に最新コード fetch) を立てる。正本は read-only で参照するだけ (write は op-spec 専任)。「op-rules」「rules viewer」「正本ビューア」「正本を俯瞰」「rules render」「rules serve」「spec を眺めたい」等のキーワードで起動。
+description: canonical spec (`.claude/rules/`) の人間向け派生 HTML ビューアを起動する独立 skill。`op rules render` でスナップショット HTML を生成して `file://` で開くか、`op rules serve` でローカル HTTP サーバ (常に最新コード fetch) を立てる。正本は read-only で参照するだけ (write は op-spec 専任)。「op-rules」「rules viewer」「正本ビューア」「正本を俯瞰」「rules render」「rules serve」「spec を眺めたい」等のキーワードで起動。
 ---
 
 # op-rules: canonical spec ビューア起動
 
-人間が正本 (`.claude/rules/`) を俯瞰するための派生 HTML ビューアを起動する。Direct Mode 固定。
+人間が正本 (`.claude/rules/`) を俯瞰するための派生 HTML ビューアを起動する。
 
 - read-only: 正本を write しない。expert を spawn しない。起票しない。
 - 正本の問題に気づいたら `/op-skill:op-spec` へ handoff する (正本 write は op-spec 専任)。

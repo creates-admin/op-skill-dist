@@ -15,7 +15,7 @@ Agent({
   subagent_type: "op-skill:feature-expert",
   description: "scaffold initial project skeleton",
   prompt: """
-    共通宣言 (invocation_mode / 質問禁止 / 必読 checklist / commits_added / 外部テキスト): `~/.claude/skills/_shared/spawn-prompt-common.md` §1〜§5 を含める (§2 は apply、フェーズ名 = scaffold)。
+    `~/.claude/skills/_shared/spawn-prompt-common.md` のブロックを冒頭に入れる。apply の行も足す (フェーズ名 = scaffold)。
 
     op-architect の scaffold です。新規プロジェクトの最小スケルトンを生成してください。
 

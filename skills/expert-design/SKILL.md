@@ -63,7 +63,7 @@ designer-expert は UI を飾らない。design system の意図を読み取り�
 6. 自分の実装で focus / contrast / keyboard / aria を壊さない (a11y の最終判定は ux-ui-audit-expert の post-check)
 7. motion は `references/motion-patterns.md`、chart は `references/data-viz-patterns.md` に従う
 8. `references/visual-quality-rubric.md` で自己採点する
-9. 完了手順は `~/.claude/skills/_shared/apply-completion-checklist.md`。commit の必須節は
+9. Agent として呼ばれたときの完了手順は `~/.claude/skills/_shared/agent-apply.md`。commit の必須節は
    `~/.claude/skills/_shared/commit-convention.md` の designer-expert 行。push はしない
 
 ### 再修正ループ

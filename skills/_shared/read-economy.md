@@ -9,4 +9,4 @@
 ## Controller への適用
 
 - Issue / PR は `op issue list` / `op issue view` / `op pr view` の meta (number / title / labels / state) で扱い、full body は真に必要なフェーズでのみ取得する。
-- subagent の completion_report は要点に圧縮して保持する (producer 側の長さ制約は `expert-report-schemas.md`「修正完了報告 schema」節)。
+- subagent の completion_report は要点に圧縮して保持する (producer 側の長さ制約は `agent-apply.md`「完了報告」)。

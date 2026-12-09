@@ -9,8 +9,8 @@ description: UI 部品を 1 つずつ作り込み、人間が OK したものだ
 
 ## 不変則
 
-- Direct Mode 固定 (`_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。人間の OK は 2 回 (①モックの見た目、②カタログ上の実物)。どちらも無しに先へ進まない。
-- 実装はこのセッションが worktree で行い、方法論は Skill `op-skill:expert-design` で読み込む (その skill の自己検証の code-review は行わない。PR の前に `/code-review` を 1 回回す)。登録 (`status: 確定`) は ② の OK の後だけ。
+- 人間の OK は 2 回 (①モックの見た目、②カタログ上の実物)。どちらも無しに先へ進まない。
+- 実装はこのセッションが worktree で行い、方法論は Skill `op-skill:expert-design` で読み込む (plugin が無い環境では repo の `skills/expert-design/SKILL.md` を読む。その skill の自己検証の code-review は行わない。PR の前に `/code-review` を 1 回回す)。登録 (`status: 確定`) は ② の OK の後だけ。
 - アプリ側 (画面) は触らない。部品・契約・トークン・カタログ掲載だけを変える。
 
 ## 起動

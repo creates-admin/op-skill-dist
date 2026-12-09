@@ -8,7 +8,7 @@ effort: high
 
 ## 不変則
 
-- Direct Mode 固定 (`_shared/invocation-mode.md`)。Agent に渡すときは OP-managed で渡す。
+- Agent に渡すときは `spawn-prompt-common.md` のブロックを入れる。
 - 名指しされた PR だけをマージする。フェーズ3 で人が PR 番号を名指しして「マージして」と言ったものだけを、その順で実行する。
   積み重ねは一番上の番号で名指しをもらう。マージの決まりの正本は op-thread の `references/github-rest.md`「マージ」。
 - コンフリクトはこのセッションが merge commit で解消する。Agent に渡すかは `_shared/expert-spawn.md`「spawn するか」。
@@ -142,7 +142,7 @@ op run worktree create --task-prefix merge-pr<N> --base-ref <headRefName> --base
 worktree で `git merge --no-ff origin/<base>` を行い、このセッションが解消する。
 
 - 両側の意図 (PR の本文・紐づく Issue の成功条件と、この run でマージした PR の変更) を保つ。一方の変更を捨てる・仕様判断が要る衝突は解消せず保留にする。
-- 方法論は紐づく Issue の apply expert の skill を Skill `op-skill:expert-<名前>` で読み込む (`<名前>` は expert 名から `-expert` を外したもの。`designer-expert` だけは `expert-design`)。その skill の自己検証の code-review は行わない。
+- 方法論は紐づく Issue の apply expert の skill を Skill `op-skill:expert-<名前>` で読み込む (`<名前>` は expert 名から `-expert` を外したもの。`designer-expert` だけは `expert-design`。plugin が無い環境では repo の `skills/expert-<名前>/SKILL.md` を読む)。その skill の自己検証の code-review は行わない。
   expert は `op run expert-resolve` で決める。Issue が無い・解決できないときは `feature-expert`:
 
 ```bash
@@ -157,7 +157,7 @@ jq -n --argjson n <M> --arg body "$BODY" --argjson labels "$LABELS_JSON" \
 - worktree のブランチに `/code-review` を 1 回回す (effort `medium`、read-only)。base が default branch でないときは PR の差分の外の指摘を外す。解消で入った不具合は直して検証をやり直し、追加のコミットにする。解消と関係の無い既存の指摘は完了報告に書く。
 - `git -C <worktree_path> status --porcelain` が空になったら `git -C <worktree_path> push origin HEAD:<headRefName>` (fast-forward のみ。拒否されたら PR が更新されているので保留) → 4-3。
 - 解消できない・検証が fail・解消で入った不具合が直せない → 保留。`op run worktree cleanup --task-id <task_id> --failure` で隔離し、隔離先と理由を完了報告に載せる。
-- 互いに重ならない大きな解消を並べるときだけ Agent に渡してよい。`isolation` は付けず、作業ディレクトリに `<worktree_path>` を渡す。prompt は `_shared/expert-spawn.md`「パターン2: apply 用」の中身 (「自己検証の code-review は省く」を含む) で、両側の変更の確かめと `/code-review` はこのセッションが行う。
+- 互いに重ならない大きな解消を並べるときだけ Agent に渡してよい。`isolation` は付けず、作業ディレクトリに `<worktree_path>` を渡す。prompt は `_shared/expert-spawn.md`「パターン2: apply 用」の中身 (手順は `_shared/agent-apply.md`「Agent 側」) で、両側の変更の確かめと `/code-review` はこのセッションが行う。
 
 ### 4-3. CI 待ち
 

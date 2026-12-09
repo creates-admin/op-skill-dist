@@ -48,14 +48,14 @@ prompt 冒頭に「あなたはこのコードを <書いた / 書いていな�
 ### パターン1: scan 用 (read-only audit)
 
 - worktree 不要、並列 spawn 可。model は `model-selection.md` §5.2 (fable 禁止)
-- prompt は `spawn-prompt-common.md` §1 / §2 (exploration-only) / §4 を含む
+- prompt は `spawn-prompt-common.md` のブロックを含む
 - 返却は `_shared/expert-report-schemas.md`「scan 出力契約」。`requires_runtime` / `inferred` / low confidence は `manual_review_bucket` (`_shared/auto-policy.md`)
 
 ### パターン2: apply 用 (worktree 内で実装)
 
 - `isolation: "worktree"` 必須。model は `model-selection.md` §5.3 (人間が自分から指定した spawn のみ `fable`、§7.2)
-- prompt は `spawn-prompt-common.md` §1 / §2 (apply) / §4 を含み、ブランチ名・base SHA (`BASE_SHA`)・触ってよいファイルを明示する
-- commit まで行い push しない (push は呼び出し側)。prompt に「自己検証の code-review は省く」と書く (`apply-completion-checklist.md` §2-A)。返却は `_shared/expert-report-schemas.md`「修正完了報告 schema」
+- prompt は `spawn-prompt-common.md` のブロックと apply の行を含み、ブランチ名・base SHA (`BASE_SHA`)・触ってよいファイルを明示する
+- 手順・完了報告・呼び出し側の検証は `agent-apply.md`
 - review は apply とは別 context の `/code-review` で行う (expert を review に spawn しない)
 
 ### 正本 (.claude/rules) の Read

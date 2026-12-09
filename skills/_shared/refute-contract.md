@@ -68,7 +68,7 @@ default は「証拠が足りないときにどちらへ倒すか」。経路ご
 | `evidence_grade_observed` | 任意 (scan / patrol) | `direct` \| `inferred` \| `requires_runtime` |
 | `security_unreachable_proof` | security の `refuted` 時必須 | 到達不可の積極的証拠 |
 | `drift_confirmed_by_evidence` | spec drift の `confirmed` 時必須 | 正本 ⟷ code の乖離を実証できたか |
-| `needs_human_decision` | 判断不能時 | スキーマは `_shared/invocation-mode.md` |
+| `needs_human_decision` | 判断不能時 | スキーマは `_shared/worker-contract.md`「`needs_human_decision`」 |
 
 ## 7. controller 側の適用 (op-scan / op-patrol)
 

@@ -8,7 +8,7 @@ description: 実機検証ハーネスを導入・実行・育成するスキル�
 ハーネスが無い repo では作り、ある repo では使い、足りなければ育てる (ADR-0033)。
 ハーネスの契約は `~/.claude/skills/_shared/verify-harness.md` (対象 repo の `.claude/skills/verify/SKILL.md` は同 §8)、`op-config.yaml` での宣言は `~/.claude/skills/_shared/op-config-schema.md` §14 `verify_harness`。
 
-- Direct Mode 固定 (`~/.claude/skills/_shared/invocation-mode.md`「Direct 固定 skill に op_managed が渡った場合」)。spawn する worker には `op_managed` を渡す。
+- spawn する worker には `spawn-prompt-common.md` のブロックを入れる。
 - ハーネスとテストの変更は worktree のブランチで行い、PR にする。実装はこのセッションが expert-feature の方法論で行う (Agent に渡すかは `_shared/expert-spawn.md`「spawn するか」)。マージは人間 (op-merge 可)。
 - Issue は起票しない。gap (ハーネスが自動でやらず手作業で補った工程) は完了報告と PR の op-review-state に載せ、`--grow` で還元する。
   検証中に見つかった Critical / High 級の不具合は報告に載せ、`/op-skill:op-report` を案内する。

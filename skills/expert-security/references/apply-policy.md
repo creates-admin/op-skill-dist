@@ -53,7 +53,7 @@
 
 ## 5. 完了報告の security 追加 field
 
-`~/.claude/skills/_shared/expert-report-schemas.md`「修正完了報告 schema」に以下を足す。
+`~/.claude/skills/_shared/agent-apply.md`「完了報告」に以下を足す。
 
 ```yaml
 apply_decision:
@@ -67,7 +67,7 @@ aux_post_check_experts: [ux-ui-audit-expert]    # requires_aux_post_check: true 
 aux_post_check_reason: "<UI / workflow に何が起きたか>"
 ```
 
-- `apply_allowed: false` なら `commits_added: []`、`needs_human_decision` を付ける (schema は `~/.claude/skills/_shared/invocation-mode.md`、
+- `apply_allowed: false` なら `commits_added: []`、`needs_human_decision` を付ける (schema は `~/.claude/skills/_shared/worker-contract.md`「`needs_human_decision`」、
   `decision_type` は通常 `security`、scope 起因なら `scope`)。選択肢には「UX を維持して validation 強化のみ」を必ず含める。
 - `legitimate_workflow_preserved: false` または `ux_impact: high` で `apply_allowed: true` にしない。
 - `requires_aux_post_check` の判定は `post-check-policy.md` 観点 8 と同じ基準。

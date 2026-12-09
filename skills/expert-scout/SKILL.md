@@ -49,7 +49,7 @@ controller への要約テキストは 1 行。詳細は JSON に入れる。
     "labels": ["auto-report", "pro-debug-expert"],
     "body_file": "/abs/path/task-1.md"
   },
-  "needs_human_decision": { "required": true, "...": "schema は invocation-mode.md" },
+  "needs_human_decision": { "required": true, "...": "schema は worker-contract.md" },
   "assumptions": ["確認できなかった項目の推定"]
 }
 ```
@@ -59,5 +59,5 @@ controller への要約テキストは 1 行。詳細は JSON に入れる。
 | `result` | 常時 |
 | `draft` | `confirmed` 時 (`symbols` は無ければ空配列) |
 | `evidence` / `evidence_grade` | `not_confirmed` 時必須、それ以外も推奨 (`confirmed` 時は本文にも転記) |
-| `needs_human_decision` | `needs_human_decision` 時 (正規スキーマは `~/.claude/skills/_shared/invocation-mode.md`) |
+| `needs_human_decision` | `needs_human_decision` 時 (正規スキーマは `~/.claude/skills/_shared/worker-contract.md`「`needs_human_decision`」) |
 | `assumptions` | 推定がある時 |

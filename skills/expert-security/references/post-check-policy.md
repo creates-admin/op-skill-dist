@@ -57,7 +57,7 @@ diff だけで判定せず、元 Issue の success_criteria / scope_in / scope_o
 
 ## 出力
 
-**PR コメント** (自然文、HTML marker なし): 書式は `~/.claude/skills/_shared/pr-templates.md`「op-run: Security Post-check Result」。
+**PR コメント** (自然文、HTML marker なし): 書式は `~/.claude/skills/_shared/pr-templates.md`「Security Post-check Result テンプレ」。
 BLOCK では Required Changes を再実装できる粒度で列挙し、再実装時に守る usable security 制約 (UI 削除・出力先固定・
 capability 全体 disable をしない、修正は mitigation ladder の範囲) を添える。
 
@@ -79,7 +79,7 @@ affected_user_capability: [save_as, ...]
 requires_aux_post_check: true | false
 aux_post_check_experts: [ux-ui-audit-expert]   # requires_aux_post_check: true のとき
 aux_post_check_reason: "<何が UI / workflow に影響したか>"
-needs_human_decision: {...}   # NEEDS_HUMAN_DECISION 時。schema は ~/.claude/skills/_shared/invocation-mode.md
+needs_human_decision: {...}   # NEEDS_HUMAN_DECISION 時。schema は ~/.claude/skills/_shared/worker-contract.md
 comment_url: <投稿した PR コメントの URL>
 ```
 

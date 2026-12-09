@@ -38,7 +38,7 @@
    # → payload の task_id / worktree_path / branch を控える
    ```
 
-   worktree でこのセッションが実装する。方法論は Skill `op-skill:expert-feature` で読み込む (その skill の自己検証の code-review は行わない)。
+   worktree でこのセッションが実装する。方法論は Skill `op-skill:expert-feature` で読み込む (plugin が無い環境では repo の `skills/expert-feature/SKILL.md` を読む。その skill の自己検証の code-review は行わない)。
    指示書は承認済みの導入計画、契約は `~/.claude/skills/_shared/verify-harness.md`。`<skill_dir>` は「テンプレート」のとおり絶対パスに解決する。
 
    - 手本は `<skill_dir>/templates/common/verify-harness.mjs` と `<skill_dir>/templates/<web|tauri-linux>/`。両方の .mjs を計画の置き場所へコピーし、stack.mjs の TODO を計画どおりに直す。

@@ -4,6 +4,9 @@ OP skill のフェーズ0 共通手順と、expert 共通の Explore 委譲の�
 
 ## フェーズ0 git/gh env check 標準手順
 
+op-* skill は人かセッションが起動する。`invocation_mode: op_managed` 付きで起動されたら、何も書かずに止まり、`needs_human_decision` (`can_continue_without_decision: false`) で返す。
+
+
 各 OP skill のフェーズ0 はこの節を 1 行で参照し、skill 固有 check (ADR フォルダ検出等) と
 gh 未認証時・git リポジトリ外の skill 固有の扱いだけを自前で持つ。
 

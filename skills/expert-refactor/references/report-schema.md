@@ -1,7 +1,7 @@
 # report-schema.md — refactor-expert payload schema
 
 - scan / patrol finding: `op help payload refactor-finding --json`。debt 系の分類と追跡値は `architecture-debt.md`
-- apply 完了報告: `~/.claude/skills/_shared/expert-report-schemas.md`「修正完了報告 schema」+ 下の「Apply Report」の refactor 固有フィールド
+- apply 完了報告: `~/.claude/skills/_shared/agent-apply.md`「完了報告」+ 下の「Apply Report」の refactor 固有フィールド
 
 ## Canonical Schema Contract
 

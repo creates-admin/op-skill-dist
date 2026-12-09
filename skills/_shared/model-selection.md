@@ -59,20 +59,6 @@ OP skill が spawn する expert にどの model を割り当てるかの正本�
 - `design` / `integration` / `api-design` は Opus、`routine` / `extension` は Sonnet。全 apply expert 共通 (ux-ui-audit-expert は apply しない)。
 - 1 体に複数 Issue を渡すときは最も重い task_complexity で決める (Issue ごとに切り替えない)。
 
-## §5.5 code-review effort-level 自動派生
-
-controller は apply spawn の `code_review_effort` を次で決め、apply spawn prompt に渡す。値は `expert-report-schemas.md` 修正完了報告 schema の
-`code_review_effort` に入り、agent は built-in の `code-review` skill に渡す (`auto` / `null` なら `high`)。
-invoke 手順の正本は `apply-completion-checklist.md` §2。
-
-1. `task_complexity ∈ {design, integration, api-design}` または区画 `critical` → `high`
-2. `task_complexity = extension` または区画 `complex` → `medium`
-3. `task_complexity = routine` かつ区画 `single` / `typical` → `low`
-4. 両方未判定 → `medium`
-5. Issue / cluster に `code_review_effort:` の明示があればそれを最終値にする
-6. model degrade が発生していれば 1 段降格
-7. 決められなければ `auto` として spawn する。controller から受け取っていない agent は `code_review_effort: null` を書く
-
 ## §6 controller の決定フロー
 
 step を直列に実行し、後の step が前を上書きする。最終値を `Agent({ model })` に渡す。
