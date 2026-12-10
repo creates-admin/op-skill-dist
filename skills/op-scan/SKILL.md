@@ -98,7 +98,7 @@ fallback した事実をフェーズ3 サマリと最終報告に明示する (�
 
 ### shape の決定
 
-scope のテキストファイルの合計が 150 KB 以下なら `shape: "loop"` (1 本の監査役が観点の skill を順に読み込む)、それ以外と scope 省略・`--from-issue` は
+scope のテキストファイルの合計が 150,000 バイト以下なら `shape: "loop"` (1 本の監査役が観点の skill を順に読み込む)、それ以外と scope 省略・`--from-issue` は
 `"parallel"` (expert ごとに並列):
 
 ```bash
