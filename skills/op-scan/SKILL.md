@@ -3,9 +3,9 @@ name: op-scan
 description: 観点ごとの expert でコードベースを監査し、Critical/High だけを起票する。--from-issue で人の Issue を指示書に整える。scope を決めて一度見るときに使う。「スキャン」「監査」で起動。
 ---
 
-# op-scan: 観点別並列 audit + Issue 起票
+# op-scan: 観点別 audit + Issue 起票
 
-コードベースを観点別に並列 audit し、Critical/High の問題だけを GitHub Issue にする。
+コードベースを観点別に audit し (大きい範囲は並列、小さい範囲は 1 本のループ)、Critical/High の問題だけを GitHub Issue にする。
 scan はコードを変更しない。起票は人間承認後 (`--auto` は品質 gate を通過した分のみ)。
 
 ---
@@ -69,16 +69,22 @@ audit 中 (フェーズ0〜3) は `severity-rubric.md`「scan 実行レベル」
 
 ---
 
-## フェーズ1: 観点別並列 audit (op-scan-audit Workflow)
+## フェーズ1: 観点別 audit (op-scan-audit Workflow)
 
-controller の責務: expert list の決定 → installed check → model 確定 → Workflow 呼び出し → 戻り値受領。
-audit prompt 本文は `workflows/op-scan-audit.js` の `buildAuditPrompt()` が正本。
+controller の責務: expert list の決定 → installed check → model 確定 → shape の決定 → Workflow 呼び出し → 戻り値受領。
+audit prompt 本文は `workflows/op-scan-audit.js` の `buildAuditPrompt()` (並列) / `buildLoopPrompt()` (ループ) が正本。
 
 ### 起動する expert の決定
 
 1. デフォルト 6 expert
 2. `--domain` 指定時はそのリストのみ (alias は上記)
 3. `--include-test` / `--include-feature` / `--all-experts` で追加
+4. scope に UI が無ければ `ux-ui-audit-expert` と `designer-expert` を外す (`--domain` で名指しされたときは外さない)。
+   次の 2 つがどちらも 0 件なら UI が無い。外したことは完了報告に書く:
+   ```bash
+   git ls-files -- <scope> | grep -Ec '\.(html|htm|css|scss|sass|less|vue|svelte|jsx|tsx|astro|erb|hbs|ejs|xaml|dart|swift|kt)$'
+   git grep -lIE '<(html|body|div|span|button|input|form|style|template)[ >/]|</[A-Za-z][A-Za-z0-9.]*>' -- <scope> ':!*.md' | wc -l
+   ```
 
 ### installed check
 
@@ -90,6 +96,17 @@ op core registry-verify --lens registry-agent
 `--domain` に planned expert だけが指定された場合 (例: `--domain env`) は、司令官が grep ベースの fallback scan を行い、
 fallback した事実をフェーズ3 サマリと最終報告に明示する (結果が空なら空で正常終了)。
 
+### shape の決定
+
+scope のテキストファイルの合計が 150 KB 以下なら `shape: "loop"` (1 本の監査役が観点の skill を順に読み込む)、それ以外と scope 省略・`--from-issue` は
+`"parallel"` (expert ごとに並列):
+
+```bash
+git grep -zIl '' -- <scope> | xargs -0 -r cat -- | wc -c
+```
+
+0 なら scope にファイルが無いので、scope を見直す。
+
 ### op-scan-audit Workflow 呼び出し
 
 ```
@@ -98,6 +115,7 @@ const auditOut = await Workflow({
   args: {
     mode: "normal",                        // --from-issue は references/from-issue-mode.md
     scope: "<対象スコープ>",
+    shape: "<parallel | loop>",            // 省略は parallel
     experts: [ { name: "<expert-name>", model: "<model>" } /* , ... */ ],
     today: "<YYYY-MM-DD>",
   },
@@ -229,6 +247,7 @@ refactor finding は以下を追加で付与する (op-patrol も同じ表を使
 - 起票: N 件 / スキップ (重複): N 件 / manual_review_bucket: N 件
 - refute: confirmed N / refuted N / downgrade N
 - 検出 0 件: <expert>
+- UI が無く外した: <expert> (なければ省く)
 - SKIPPED_PLANNED / fallback scan: <あれば>
 
 ### refute で偽陽性/過大判定 (起票しない)

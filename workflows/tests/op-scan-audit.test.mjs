@@ -15,7 +15,16 @@ import assert from "node:assert/strict";
 import { loadPureFns, loadNormalizeArgs } from "./_extract.mjs";
 
 const fns = loadPureFns("op-scan-audit.js", {
-  functions: ["flatWithProvenance", "missingResults", "hasFindings"],
+  functions: [
+    "flatWithProvenance",
+    "missingResults",
+    "hasFindings",
+    "splitLoopResult",
+    "loopModel",
+    "expertSkill",
+    "buildLoopPrompt",
+  ],
+  consts: ["MODEL_RANK", "DATA_LINE"],
 });
 
 // ---- missingResults: 結果を返さなかった spawn を 0 件と区別して返す ----
@@ -123,4 +132,67 @@ test("normalizeArgs は audit expert の fable 指定を opus へ矯正し矯正
   assert.equal(out.experts[0].model, "opus", "audit は read-only ゆえ fable を受理してはならない");
   assert.equal(out.experts[1].model, "sonnet", "fable 以外の指定は素通しする");
   assert.deepEqual(out.fable_guard_corrections, ["expert:debug-expert"]);
+});
+
+// ---- shape=loop: 1 本の結果を観点ごとに分ける (#566) ----
+test("splitLoopResult は detected_by で観点ごとに分け、頼んでいない観点の finding は数だけ返して捨てる", () => {
+  const experts = [{ name: "debug-expert" }, { name: "security-expert" }];
+  const result = {
+    audited: ["debug-expert", "security-expert"],
+    findings: [
+      { title: "a", domain: "debug", detected_by: "security-expert" },
+      { title: "b", domain: "debug", detected_by: "debug-expert" },
+      { title: "c", domain: "design", detected_by: "designer-expert" },
+    ],
+  };
+  const { batches, outOfScope } = fns.splitLoopResult(result, experts);
+  assert.equal(outOfScope, 1);
+  assert.deepEqual(batches.map((b) => b.findings.map((f) => f.title)), [["b"], ["a"]]);
+  const flat = fns.flatWithProvenance(batches, experts);
+  assert.deepEqual(flat.map((f) => f.finding_ref), ["debug-expert#0", "security-expert#0"]);
+  assert.deepEqual(flat.map((f) => f.detected_by), ["debug-expert", "security-expert"]);
+});
+
+test("splitLoopResult はループの失敗を全観点の失敗にし、audited に無く 0 件の観点だけを失敗にする", () => {
+  const experts = [{ name: "debug-expert" }, { name: "test-expert" }, { name: "refactor-expert" }];
+  const labels = experts.map((e) => e.name);
+  const failed = fns.splitLoopResult(null, experts).batches;
+  assert.deepEqual(fns.missingResults(failed, labels, fns.hasFindings), labels);
+  const partial = fns.splitLoopResult(
+    { audited: ["debug-expert"], findings: [{ title: "x", detected_by: "refactor-expert" }] },
+    experts
+  ).batches;
+  assert.deepEqual(fns.missingResults(partial, labels, fns.hasFindings), ["test-expert"]);
+});
+
+test("loopModel は experts のうち一番強い model を返す", () => {
+  assert.equal(fns.loopModel([{ model: "sonnet" }, { model: "opus" }]), "opus");
+  assert.equal(fns.loopModel([{ model: "haiku" }, { model: "sonnet" }]), "sonnet");
+  assert.equal(fns.loopModel([{ model: "sonnet" }, { model: "haiku" }]), "sonnet");
+});
+
+test("buildLoopPrompt は観点ごとの skill 名と detected_by の指示を入れる", () => {
+  const p = fns.buildLoopPrompt({
+    scope: "src/",
+    today: "2026-12-10",
+    experts: [{ name: "debug-expert" }, { name: "designer-expert" }, { name: "ux-ui-audit-expert" }],
+  });
+  assert.match(p, /- debug-expert: `op-skill:expert-debug`/);
+  assert.match(p, /- designer-expert: `op-skill:expert-design`/);
+  assert.match(p, /- ux-ui-audit-expert: `op-skill:expert-ux-ui-audit`/);
+  assert.match(p, /detected_by/);
+  assert.match(p, /audited/);
+  assert.match(p, /worker-contract\.md/);
+  assert.match(p, /src\//);
+});
+
+test("normalizeArgs は shape の既定を parallel にし、不正値と from-issue の loop を拒む", () => {
+  const base = { mode: "normal", experts: [{ name: "debug-expert", model: "sonnet" }], scope: "src/", today: "2026-12-10" };
+  assert.equal(na.run({ ...base }).shape, "parallel");
+  assert.equal(na.run({ ...base, shape: "loop" }).shape, "loop");
+  assert.throws(() => na.run({ ...base, shape: "single" }), /shape must be 'parallel' or 'loop'/);
+  assert.throws(
+    () => na.run({ ...base, mode: "from-issue", from_issue_body: "x", shape: "loop" }),
+    /normal mode only/
+  );
 });
